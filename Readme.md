@@ -3,11 +3,11 @@
 **Proyecto académico de Analista Programador · INACAP · Programación Orientada a Objeto Seguro (TI3V21 FLEX)**  
 **Repositorio:** [AtezDev/Ecotech_Poos_Flex](https://github.com/AtezDev/Ecotech_Poos_Flex)  
 **Guía de diseño:** [`docs/audt_diagr/Diagrama_Final.drawio`](docs/audt_diagr/Diagrama_Final.drawio) — UML definitivo de **tres vistas**.  
-**Alcance documentado:** avances hasta **FLEX Unidades 2–3, Clase 4: «Menú y manejo de excepciones»**, más las implementaciones complementarias necesarias para respetar el UML y la **ampliación del CRUD a todas las entidades implementadas** (sección 4, «CRUD completo»).
+**Alcance documentado:** avances hasta **FLEX Unidad 3, Clase 7: roles, permisos y API de indicadores/clima**, incluyendo la **Clase 4: «Menú y manejo de excepciones»**, más las implementaciones complementarias necesarias para respetar el UML y la **ampliación del CRUD a todas las entidades implementadas** (sección 4, «CRUD completo»).
 
 **Estado de GitHub comprobado al preparar esta carpeta:** rama `main`, último commit visible `03308d6` (*Actualizacion CRUD*, 17 de noviembre de 2026). El estudiante confirmó que las **44 pruebas originales terminaron en `OK` en Windows** y que el `push` de la fusión fue exitoso.
 
-**Clase 6 (19 de noviembre):** `Usuario`, `usuario_dao.py`, `servicios/autenticacion.py` (bcrypt), `menu_usuario.py` y login previo al menú principal. Cuenta `admin` creada desde la opción 3 con `ADMIN_PASSWORD` del `.env` (el nombre `admin` está reservado), sin duplicar semillas ni cuentas (`--demo` tampoco duplica). **161 pruebas OK** en SQLite con `unittest` y `pytest`; comprobado también en MariaDB 10.11.
+**Clase 6 (19 de noviembre):** `Usuario`, `usuario_dao.py`, `servicios/autenticacion.py` (bcrypt), `menu_usuario.py` y login previo al menú principal. Cuenta `admin` creada desde la opción 3 con `ADMIN_PASSWORD` del `.env` (el nombre `admin` está reservado), sin duplicar semillas ni cuentas (`--demo` tampoco duplica). **161 pruebas OK** en la Clase 6 (SQLite); la suite actual tiene **218 pruebas OK**. Comprobado también en MariaDB 10.11 (ver `docs/VERIFICACION_UML_ORIGINAL.md` y `docs/VERIFICACION_GUIA_REPASO_CLASE6.md`).
 
 **Ampliación de la Clase 5 (17 de noviembre, noche):** el gerente como llave foránea a `empleado` (decisión del profesor), el departamento visible al listar o buscar un empleado, la relación Empleado–Departamento guardada y recuperada (`actualizar_departamento`, `buscar_con_empleados`), y reportes con herencia y polimorfismo (`dominio/reporte.py`). la propiedad `departamento` con setter validado (Paso 5), `imprimir_reportes()` y las **semillas** (`persistencia/semillas.py`, opción 6 del menú principal). Pasaron **94/94 pruebas en SQLite** (Linux) y un recorrido contra MariaDB 10.11 (incluida la llave circular `gerente_id` y las semillas dos veces); **falta ejecutarlas en tu Windows**.
 
@@ -514,7 +514,7 @@ Una **semilla** es un conjunto de datos iniciales que se inserta para poder repe
 
 ### FLEX — Clase 6: Usuario, hash de contraseña y autenticación
 
-Una cuenta (`Usuario`) **se asocia** a un `Empleado`; no hereda de él. Autenticar es comprobar quién eres; autorizar (permisos por rol) queda para la próxima clase.
+Una cuenta (`Usuario`) **se asocia** a un `Empleado`; no hereda de él. Autenticar es comprobar quién eres; autorizar (permisos por rol) se implementó en la Clase 7 (ver sección de roles).
 
 | Capa | Archivo | Responsabilidad |
 |---|---|---|
@@ -543,12 +543,12 @@ Una cuenta (`Usuario`) **se asocia** a un `Empleado`; no hereda de él. Autentic
 - **Roles:** `Usuario` tiene `rol` (`admin` o `empleado`; por defecto `empleado`). El administrador inicial se crea con rol `admin`.
 - **Migración:** una base creada en la Unidad 2 recibe la columna `rol` al ejecutar `python src/main.py`; la cuenta `admin` queda con rol admin. No hace falta borrar la base.
 - **Permisos:** `servicios/permisos.py` (`exigir_sesion`, `exigir_admin`). La administración depende del rol, no del nombre.
-- **Menús:** el administrador ve todas sus opciones y «9. Indicadores económicos». El empleado ve «1. Mi ficha», «2. Indicadores económicos» (solo consulta) y «3. Mi cuenta».
+- **Menús:** el administrador ve todas sus opciones y «9. Indicadores económicos». El empleado ve «1. Mi ficha», «2. Modificar mis datos», «3. Indicadores económicos» (solo consulta) y «4. Mi cuenta». En «Modificar mis datos» el empleado cambia su **dirección, teléfono y correo**; cada dato pasa por su validador (`Empleado.validar_direccion`, `validar_telefono`, `validar_correo`), y el correo no puede repetirse en otra ficha. El nombre, el salario, la fecha de contrato y el ID no los cambia el empleado.
 - **API de indicadores:** `servicios/api_indicadores.py` consulta `https://api.boostr.cl/economy/indicators.json` con `timeout=(3, 5)`, usa `raise_for_status()` y convierte el JSON en `Indicador` con `extraer_primero()`.
 - **Persistencia:** tabla `indicador` con clave `(codigo, fecha)`: una sola fila por código y fecha; guardar de nuevo actualiza el valor.
 - **Respaldo:** si la API falla, `actualizar_uf` muestra el último dato guardado (origen «respaldo»); si no hay ninguno, informa que no hay información disponible. Solo se informa «API» después del commit.
 - **Pruebas:** `tests/test_unidad3.py` usa JSON ficticio y fallas simuladas (`mock`); no consulta la API real.
-- **Clima:** `servicios/api_clima.py` consulta `https://api.open-meteo.com/v1/forecast` (sin clave) con latitud y longitud validadas. Muestra temperatura, humedad y estado del tiempo. Está en «Indicadores económicos», opción 3. Guarda cada dato en la tabla `clima` y, si la API falla, muestra el último dato guardado de esa ciudad.
+- **Clima:** `servicios/api_clima.py` consulta `https://api.open-meteo.com/v1/forecast` (sin clave) con latitud y longitud validadas. Muestra temperatura, humedad y estado del tiempo. Está en «Indicadores económicos» (opción 3 del empleado; opción 9 del admin). Guarda cada dato en la tabla `clima` y, si la API falla, muestra el último dato guardado de esa ciudad.
 - **Documentación de IA:** `docs/USO_DE_IA_Y_DECISIONES.md` (uso de IA y criterios) e `docs/INSTRUCCIONES_ENTREGA.md` (pasos para entregar) y `docs/DEFENSA_INDIVIDUAL.md` (preparación de la defensa).
 
 **Indicadores:** UF, dólar y euro se consultan desde la misma API (`data.uf`, `data.dolar`, `data.euro`).
@@ -777,6 +777,19 @@ python src/main.py --demo
 
 **Atención:** `--demo` realiza inserciones reales. Cada ejecución puede agregar registros de ejemplo. Úsalo únicamente en una base de práctica, no sobre datos importantes.
 
+#### Comandos de desarrollo: `--listar` y `--demo`
+
+Son comandos de desarrollo y prueba. Se decidió dejarlos **sin login**, a propósito y documentado:
+
+| Comando | Qué hace | Riesgo | Uso permitido |
+|---|---|---|---|
+| `--listar` | Muestra empleados sin pedir sesión | Expone datos personales (nombre, correo, salario) a quien tenga acceso a la consola | Solo en la base de práctica, en el propio equipo |
+| `--demo` | Inserta datos de ejemplo sin pedir sesión | Escribe registros reales en la base; no requiere cuenta | Solo en la base de práctica; es idempotente (no duplica) |
+
+No son parte del flujo de uso normal. El flujo normal es `python src/main.py`, que exige iniciar sesión antes del menú. Si el profesor pide que estos comandos exijan login de administrador, se agrega un chequeo con `exigir_admin` antes de ejecutarlos.
+
+**Registro abierto:** cualquier persona puede crear su propia cuenta desde el menú de acceso (opción 2). Debe indicar un ID de empleado que exista en la base, y la cuenta nueva recibe el rol `empleado`.
+
 ---
 
 ## 8. Pruebas automatizadas y errores que aprendimos a resolver
@@ -788,7 +801,7 @@ python -m compileall -q src
 python -m unittest discover -s tests -v
 ```
 
-La versión actual contiene **161 pruebas**: 44 en `tests/test_ecotech.py`, 20 en `tests/test_crud.py`, 30 en `tests/test_clase5.py`, 36 en `tests/test_clase6.py`, 14 en `tests/test_idempotencia.py` y 17 en `tests/test_cuentas_crud.py`. En esta revisión se ejecutaron en conjunto en SQLite/Linux: **161/161 `OK`** (también con `pytest`), y la tabla `usuario` con registro y login se probó además contra MariaDB 10.11. Las pruebas del menú usan `COMANDO_MENU` para abrir `menu_principal()` sin pasar por el login. La ejecución local en Windows y la comprobación de esta versión contra MySQL/WampServer siguen pendientes. El README conserva el antecedente de una prueba previa con MariaDB 10.11; no se considera una validación de tu instalación WampServer.
+La versión actual contiene **218 pruebas** repartidas en 12 archivos de `tests/` (incluye las de validación de entradas, respaldo de la API y clima). En SQLite/Linux, `unittest discover` dio **218/218 `OK`** en la última ejecución. La tabla `usuario` con registro y login se probó además contra MariaDB 10.11. Las pruebas del menú usan `COMANDO_MENU` para abrir `menu_principal()` sin pasar por el login. La ejecución en Windows y la comprobación contra MySQL/WampServer de tu equipo siguen pendientes.
 
 Las pruebas cubren, entre otros aspectos:
 
@@ -940,21 +953,24 @@ En particular, conservar `docs/audt_diagr/ALCANCE_Y_AUDITORIA.md`, el UML final,
 - CRUD de Departamento, Proyecto y RegistroTiempo, y asignación/cambio de proyecto y de departamento.
 - Pruebas automáticas de persistencia, validación y restricciones.
 - Documentos y versiones anteriores de los diagramas conservados en `docs/`.
+- Roles `admin` y `empleado`, con permisos por rol (Clase 7).
+- API de indicadores (UF, dólar, euro) con respaldo local, y API de clima (Open-Meteo) con respaldo.
+- Modificación de dirección, teléfono y correo por el propio empleado («Modificar mis datos»), con validación de entradas.
 
 ### Pendiente o no comprobado todavía
 
 1. **Fecha de contrato del empleado:** no se puede cambiar por menú, porque el UML no define `cambiarFechaInicioContrato`.
 2. **Estado «terminado» de un proyecto:** el UML no lo define (ver «Decisión pendiente» en la sección 4).
 3. **Métodos del UML en las clases de dominio:** `crearDepartamento`, `modificarDepartamento`, `buscarDepartamento`, `eliminarDepartamento`, `crearProyecto`, `modificarProyecto` y `eliminarProyecto` siguen sin existir como métodos; su función la cumplen el DAO y los menús.
-4. **Otras clases del UML:** `Informe`, `CuentaUsuario` y `ControlAcceso`, con sus comportamientos y validaciones, cuando corresponda al curso.
+4. **Otras clases del UML:** `CuentaUsuario` está implementada como `Usuario`; `ControlAcceso` está distribuida entre `servicios/autenticacion.py` y `servicios/permisos.py`; `Informe` está parcial (reportes de empleados y de departamento; faltan los de proyectos y registro de tiempo). Ver `docs/VERIFICACION_UML_ORIGINAL.md`.
 5. **Prueba real en MySQL/WampServer:** apertura de conexión, creación del esquema, `INSERT`/`SELECT`, relaciones, errores de integridad y operaciones CRUD. No se afirma que esté realizada.
 6. **Publicación de la ampliación:** las 44 pruebas originales en Windows y la fusión de Git ya fueron confirmadas por el estudiante; la rama `main` se verificó en el commit `03308d6`. **La Clase 5 todavía requiere ejecutar las 94 pruebas en Windows, copiarse y publicarse** mediante los comandos de la sección 9. Se debe comprobar el resultado final de ese push.
 
 7. **Semillas:** implementadas en `persistencia/semillas.py` (ver «Semillas» en la sección de la Clase 5). Falta que expliques el resultado al profesor y las pruebes en tu Windows y en MySQL/WampServer.
 8. **`@property departamento`:** implementada (Paso 5). Confirma con el profesor la forma de evitar el import circular.
-9. **Próxima clase (martes, según el profesor):** APIs y otros temas. Las dudas de la Clase 6 se consultan ese día.
+9. **Dudas para consultar con el profesor:** la Clase 6 y la Clase 7 (roles, API). Confirmar si `--demo` y `--listar` deben exigir login.
 10. **Restricciones UNIQUE** de `empleado.correo`, `departamento.nombre` y `proyecto.nombre`: pendiente de confirmar con el profesor. Hoy el programa lo evita antes de insertar (ver `docs/IDEMPOTENCIA_Y_DUPLICADOS.md`).
-11. **Permisos por rol:** hoy el administrador se reconoce por el nombre de cuenta `admin`. Los roles formales quedan para la clase siguiente.
+11. **Permisos por rol:** implementados en la Clase 7 (`admin` y `empleado`, columna `usuario.rol`).
 
 ### Criterio para los próximos avances
 
