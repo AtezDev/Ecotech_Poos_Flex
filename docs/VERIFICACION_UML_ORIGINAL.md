@@ -133,3 +133,18 @@ Estas extensiones **no modifican** `Diagrama_Final.drawio`.
 ## 5. Nota sobre la verificación
 
 Esta matriz fue revisada leyendo el código y el diagrama. No es una prueba automatizada. Las pruebas de la suite (`tests/`) cubren la lógica de las clases, no esta correspondencia.
+
+## 6. Justificación de las diferencias con el UML original
+
+Cada diferencia de la sección 2 tiene una razón de diseño. El diagrama original no se modificó.
+
+| Diferencia | Por qué existe | Qué se haría para igualarlo |
+|---|---|---|
+| `CuentaUsuario` se llama `Usuario` | Nombre más corto y alineado con la tabla `usuario`. Es la misma responsabilidad: credenciales y rol | Renombrar la clase (no es necesario para la funcionalidad) |
+| `CuentaUsuario` no tiene atributo `sal` | `bcrypt` guarda la sal dentro del hash; guardarla aparte no aporta seguridad y puede inducir a error | Agregar `sal` solo si se cambia de algoritmo |
+| `ControlAcceso` no es una clase | Su responsabilidad se separó en autenticación (`servicios/autenticacion.py`) y permisos (`servicios/permisos.py`). Así el control de acceso no depende de un objeto con estado | Crear una clase `ControlAcceso` que delegue en esos dos servicios |
+| `Informe` solo cubre dos de cuatro métodos | Se implementaron los reportes de empleados y de departamento (`dominio/reporte.py`). Faltan proyectos y registro de tiempo | Agregar `ReporteProyectos` y `ReporteRegistroTiempo` con la misma estructura |
+| Creación, búsqueda y eliminación de `Departamento` y `Proyecto` están en los DAO | Separar dominio y SQL: las clases no conocen la base de datos | Mantener la separación; los métodos del UML se cubren con el DAO |
+| `Empleado.id` en lugar de `idEmpleado` | Nombre más corto y uniforme con los demás campos `id` | Renombrar el atributo |
+
+**Limitación conocida (no es una diferencia del UML, pero hay que declararla):** `Departamento` y `Proyecto` tienen atributos públicos (`nombre`, `gerente`, `descripcion`). Se pueden cambiar sin validación, aunque los métodos `cambiarNombre`, `cambiarGerente` y similares sí validan. `Empleado` usa propiedades con validación y no tiene este problema. La corrección sería usar atributos privados con propiedades, igual que en `Empleado`.

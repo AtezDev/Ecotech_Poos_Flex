@@ -1021,3 +1021,34 @@ Este documento **amplía el README original**, conserva sus indicaciones de inst
 Para evitar errores de documentación, no confundir **«el profesor mostró la técnica»** con **«la implementamos completa para todas las entidades»**. Todo requisito del UML que aún no tenga código debe permanecer registrado como **pendiente**, nunca desaparecer del diseño.
 
 **EcoTech se construye clase por clase: UML fiel, código entendible, evidencia de pruebas y avances conservados.**
+
+## 13. Tratamiento de errores (criterios 2.1.4 y 3.1.3)
+
+| Dónde | Excepción que captura | Qué hace |
+|---|---|---|
+| Validadores de dominio (`Empleado`, `Clima`, `Indicador`, `RegistroTiempo`) | `ValueError` | Rechaza el dato; el menú vuelve a pedirlo |
+| `solicitar()` en `presentacion/menu_empleado.py` | `ValueError` | Reintenta el mismo campo sin perder los anteriores |
+| Menús con base de datos | `IntegrityError` (repetidos) y `OperationalError` (la base no responde) | Mensaje genérico, sin detalles técnicos |
+| `tipos_errores_bd()` en `presentacion/menu_empleado.py` | Excepciones del motor activo | En SQLite: `sqlite3.*`. En MySQL: `pymysql.err.*` |
+| `servicios/api_indicadores.py` | `ValueError` para 404, 500 y otros códigos | Traduce el código HTTP a un mensaje |
+| `servicios/indicadores.py` y `servicios/clima.py` | `requests.RequestException`, `ValueError`, `TypeError` | Si la API falla por red, tiempo de espera o formato, usa el último dato guardado (respaldo) |
+| `servicios/permisos.py` | `PermissionError` | Acción sin sesión o sin rol administrador |
+| `src/main.py` (arranque) | `ValueError`, `IntegrityError`, `OperationalError` | Mensaje genérico, sin rutas ni detalles de conexión |
+
+**Tiempos de espera:** `ESPERA_CONEXION = (3, 5)` en `servicios/api_indicadores.py` y `servicios/api_clima.py`. Son 3 segundos para conectar y 5 para leer la respuesta.
+
+**Respaldo:** si la API falla, se muestra el último valor guardado con origen «respaldo». Si no hay ninguno, se muestra «no hay información disponible». Nunca se consulta otra API.
+
+## 14. Riesgos conocidos y decisiones pendientes
+
+Estos puntos fueron señalados por el profesor. Se documentan aquí para no ocultarlos.
+
+| Riesgo | Dónde | Estado | Corrección propuesta |
+|---|---|---|---|
+| Registro de cuentas sin verificar identidad | `registrar_cuenta()` en `presentacion/menu_usuario.py` | Cualquiera que conozca un ID de empleado puede crear cuenta, con rol `empleado` | Cuenta pendiente de aprobación por un administrador, o código entregado por la empresa |
+| Opción 3 del acceso («Cargar datos de ejemplo») sin login | `menu_acceso()` en `presentacion/menu_usuario.py` | Carga semillas y crea la cuenta `admin` inicial si no existe | Pedir `exigir_admin` o limitar la carga a la instalación |
+| `--demo` sin login | `src/main.py` | Inserta datos de ejemplo | Exigir `exigir_admin` antes de ejecutar |
+| `--listar` sin login | `src/main.py` | Muestra nombre, correo y salario de los empleados | Exigir `exigir_admin` antes de ejecutar |
+| Atributos públicos en `Departamento` y `Proyecto` | `dominio/departamento.py` y `dominio/proyecto.py` | Se pueden cambiar sin validar | Usar atributos privados con propiedades |
+
+Estos riesgos no se corrigieron en la versión entregada. Son decisiones pendientes del estudiante, con su corrección propuesta.

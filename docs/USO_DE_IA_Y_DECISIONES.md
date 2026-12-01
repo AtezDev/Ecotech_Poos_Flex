@@ -150,3 +150,17 @@ Los relatos del estudiante sobre sus consultas a ChatGPT son los de las seccione
 El uso de IA fue parte de un proceso de aprendizaje progresivo. La utilidad principal no fue obtener código para copiar, sino contar con explicaciones y revisiones que permitieran entender lo desarrollado en clases y relacionarlo con un proyecto real. El estudiante contrastó las propuestas con lo aprendido, preguntó por la lógica de las soluciones, decidió cuáles tenían sentido y realizó los cambios que consideró pertinentes.
 
 La responsabilidad por el resultado final y por las decisiones adoptadas permaneció en el estudiante.
+
+## 12. Trazabilidad: sugerencia de IA → problema → cambio → prueba
+
+Este apartado responde a los criterios 2.1.5.I.10, 3.1.4.G.21 y 3.1.4.I.22. Cada ejemplo sigue la misma cadena para poder verificarlo en el código y en las pruebas.
+
+| # | Sugerencia de la IA | Problema encontrado | Cambio realizado | Prueba que lo verifica |
+|---|---|---|---|---|
+| 1 | Leer la API de indicadores con las claves `codigo` y `serie`, como en el ejemplo de la diapositiva | La API real responde con `status` y `data.uf`, `data.dolar`, `data.euro`. Al probar con el servicio real, la UF no aparecía | `servicios/api_indicadores.py` reescrito para leer el formato real (`extraer_indicadores`, `extraer_primero`) | `tests/test_unidad3.py` con JSON ficticio en el formato real |
+| 2 | Validar un número con `isdigit()` | `isdigit()` acepta el superíndice `²`; luego `int()` falla y el programa se cierra | Conversión con `try/except` y control de número positivo en `menu_departamento.py` | `tests/test_validacion_entradas.py`, caso 10 |
+| 3 | Mostrar el error completo al fallar la base de datos | El mensaje incluía rutas y detalles de conexión (información sensible) | Mensaje genérico en `src/main.py`: «No se pudo preparar la base de datos. Revisa la configuración en .env.» | `tests/test_errores_seguros.py` |
+
+**Cómo se evalúa cada sugerencia (criterios de la sección 7):** correspondencia con los requisitos, comprensión, coherencia con las capas, compatibilidad, seguridad y validación, mantenibilidad, y verificación. Una sugerencia solo se acepta cuando la prueba la confirma.
+
+**Lo que la IA no hizo:** no ejecutó las pruebas en el equipo del estudiante, no decidió qué versión se entregaba y no reemplazó la verificación con la API real.
