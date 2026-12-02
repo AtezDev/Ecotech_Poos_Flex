@@ -42,7 +42,7 @@ Claude propuso y escribió la mayor parte del código y de las pruebas de la Uni
 - Integración de la API de indicadores (UF, dólar, euro) y de la API de clima (Open-Meteo).
 - Respaldo local cuando la API falla.
 - Validación de entradas y manejo de errores.
-- Pruebas automatizadas de esas funciones (218 pruebas en la suite actual).
+- Pruebas automatizadas de esas funciones (230 pruebas en la suite actual).
 - Documentación de verificación (`docs/VERIFICACION_UML_ORIGINAL.md`).
 
 Las propuestas se aplicaban como cambios que el estudiante probaba en su computador. Cuando algo fallaba, el asistente proponía una corrección y el estudiante decidía.

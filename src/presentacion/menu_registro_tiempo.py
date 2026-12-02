@@ -3,7 +3,7 @@ from persistencia.empleado_dao import EmpleadoDAO
 from persistencia.proyecto_dao import ProyectoDAO
 from persistencia.registro_tiempo_dao import RegistroTiempoDAO
 from presentacion.menu_comun import (eliminar_con_confirmacion, validar_horas,
-                                     validar_texto_obligatorio)
+                                     validar_texto_largo)
 from presentacion.menu_empleado import (solicitar, solicitar_fecha,
                                         solicitar_id_de, tipos_errores_bd)
 
@@ -25,7 +25,7 @@ def crear_registro():
             return
         fecha = solicitar("Fecha (AAAA-MM-DD)", solicitar_fecha)
         horas = solicitar("Horas", validar_horas)
-        tarea = solicitar("Tarea", validar_texto_obligatorio)
+        tarea = solicitar("Tarea", validar_texto_largo)
         registro = RegistroTiempo(fecha, horas, tarea)
         registro.registrarTiempo(fecha, horas, tarea, empleado, proyecto)
         RegistroTiempoDAO.insertar(registro)
@@ -124,7 +124,7 @@ def actualizar_tarea_registro():
         if registro is None:
             print("No existe registro de tiempo con ese ID.")
             return
-        nuevo = solicitar("Tarea", validar_texto_obligatorio)
+        nuevo = solicitar("Tarea", validar_texto_largo)
         if nuevo == registro.obtenerDescripcionTarea():
             print("El valor es el mismo; no hay cambios.")
             return

@@ -321,7 +321,7 @@ class TestClase6(unittest.TestCase):
 
     def test_29_main_abre_el_menu_con_cuenta_valida(self):
         self.cuenta()
-        _, texto = self.correr_main(['1', 'ana.torres', '0'], [CLAVE])
+        _, texto = self.correr_main(['1', 'ana.torres', '0', '0'], [CLAVE])
         self.assertIn('Sesión: ana.torres', texto)
         self.assertIn('Empleado: Ana Torres | ana@ecotech.cl', texto)
         self.assertIn('=== ECOTECH SOLUTIONS ===', texto)
@@ -347,7 +347,7 @@ class TestClase6(unittest.TestCase):
         self.assertNotIn('ECOTECH SOLUTIONS', texto)
 
     def test_32_flujo_completo_semillas_cuenta_login_y_reportes(self):
-        entradas = ['3', '2', '2', 'luis.soto', '1', 'luis.soto', '1', '0']
+        entradas = ['3', '2', '2', 'luis.soto', '1', 'luis.soto', '1', '0', '0']
         claves = [CLAVE, CLAVE, CLAVE]
         _, texto = self.correr_main(entradas, claves)
         self.assertIn('Cuenta creada para el usuario: luis.soto', texto)

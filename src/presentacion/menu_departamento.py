@@ -2,7 +2,7 @@ from dominio.departamento import Departamento
 from persistencia.departamento_dao import DepartamentoDAO
 from persistencia.empleado_dao import EmpleadoDAO
 from presentacion.menu_comun import (eliminar_con_confirmacion, buscar_uno, listar_todo,
-                                     validar_texto_obligatorio)
+                                     validar_nombre_corto)
 from presentacion.menu_empleado import solicitar, solicitar_id_de, tipos_errores_bd
 
 
@@ -35,7 +35,7 @@ def seleccionar_gerente():
 
 
 def crear_departamento():
-    nombre = solicitar("Nombre", validar_texto_obligatorio)
+    nombre = solicitar("Nombre", validar_nombre_corto)
     IntegrityError, OperationalError = tipos_errores_bd()
     try:
         if DepartamentoDAO.buscar_id_por_nombre(nombre) is not None:
@@ -68,7 +68,7 @@ def actualizar_nombre_departamento():
         if departamento is None:
             print("No existe departamento con ese ID.")
             return
-        nuevo = solicitar("Nombre", validar_texto_obligatorio)
+        nuevo = solicitar("Nombre", validar_nombre_corto)
         if nuevo == departamento.obtenerNombre():
             print("El valor es el mismo; no hay cambios.")
             return

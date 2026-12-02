@@ -1,9 +1,11 @@
 
 class Departamento:
+    MAX_NOMBRE = 100  # Coincide con VARCHAR(100) en MySQL.
+
     def __init__(self, nombre, gerente=None, id=None):
         # Atributos de Departamento según el UML.
         if not self.validarNombre(nombre):
-            raise ValueError("El nombre del departamento es obligatorio.")
+            raise ValueError("El nombre del departamento es obligatorio (máximo 100 caracteres).")
         if not self.validarGerente(gerente):
             raise ValueError("El gerente debe ser un empleado o quedar vacío.")
         self.id = id
@@ -13,7 +15,8 @@ class Departamento:
 
     @staticmethod
     def validarNombre(nombre):
-        return isinstance(nombre, str) and bool(nombre.strip())
+        return (isinstance(nombre, str)
+                and 0 < len(nombre.strip()) <= Departamento.MAX_NOMBRE)
 
     @staticmethod
     def validarGerente(gerente):

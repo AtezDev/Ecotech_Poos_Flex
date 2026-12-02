@@ -1,14 +1,14 @@
 from dominio.proyecto import Proyecto
 from persistencia.proyecto_dao import ProyectoDAO
 from presentacion.menu_comun import (eliminar_con_confirmacion, buscar_uno, listar_todo,
-                                     validar_texto_obligatorio)
+                                     validar_nombre_corto, validar_texto_largo)
 from presentacion.menu_empleado import (solicitar, solicitar_fecha, solicitar_id_de,
                                         tipos_errores_bd)
 
 
 def crear_proyecto():
-    nombre = solicitar("Nombre", validar_texto_obligatorio)
-    descripcion = solicitar("Descripción", validar_texto_obligatorio)
+    nombre = solicitar("Nombre", validar_nombre_corto)
+    descripcion = solicitar("Descripción", validar_texto_largo)
     fecha = solicitar("Fecha de inicio (AAAA-MM-DD)", solicitar_fecha)
     proyecto = Proyecto(nombre, descripcion, fecha)
     IntegrityError, OperationalError = tipos_errores_bd()
@@ -41,7 +41,7 @@ def actualizar_nombre_proyecto():
         if proyecto is None:
             print("No existe proyecto con ese ID.")
             return
-        nuevo = solicitar("Nombre", validar_texto_obligatorio)
+        nuevo = solicitar("Nombre", validar_nombre_corto)
         if nuevo == proyecto.obtenerNombre():
             print("El valor es el mismo; no hay cambios.")
             return
@@ -66,7 +66,7 @@ def actualizar_descripcion_proyecto():
         if proyecto is None:
             print("No existe proyecto con ese ID.")
             return
-        nuevo = solicitar("Descripción", validar_texto_obligatorio)
+        nuevo = solicitar("Descripción", validar_texto_largo)
         if nuevo == proyecto.obtenerDescripcion():
             print("El valor es el mismo; no hay cambios.")
             return

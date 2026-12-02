@@ -1,12 +1,24 @@
+from dominio.departamento import Departamento
+from dominio.proyecto import Proyecto
 from dominio.registro_tiempo import RegistroTiempo
 from presentacion.menu_empleado import solicitar_id_de, tipos_errores_bd
 
 
-def validar_texto_obligatorio(texto):
+def validar_texto_obligatorio(texto, maximo=RegistroTiempo.MAX_TAREA):
     texto = texto.strip()
     if not texto:
         raise ValueError("Este dato es obligatorio.")
+    if len(texto) > maximo:
+        raise ValueError(f"Usa como máximo {maximo} caracteres.")
     return texto
+
+
+def validar_nombre_corto(texto):
+    return validar_texto_obligatorio(texto, Departamento.MAX_NOMBRE)
+
+
+def validar_texto_largo(texto):
+    return validar_texto_obligatorio(texto, Proyecto.MAX_DESCRIPCION)
 
 
 def validar_horas(texto):

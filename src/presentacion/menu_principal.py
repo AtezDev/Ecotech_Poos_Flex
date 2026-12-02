@@ -128,7 +128,7 @@ def menu_empleado_sesion(usuario_actual):
         print("2. Modificar mis datos")
         print("3. Indicadores económicos")
         print("4. Mi cuenta")
-        print("0. Salir")
+        print("0. Cerrar sesión")
 
         opcion = input("Opción: ").strip()
 
@@ -147,8 +147,8 @@ def menu_empleado_sesion(usuario_actual):
                 return True
 
         elif opcion == "0":
-            print("Saliendo de EcoTech.")
-            break
+            print("Sesión cerrada.")
+            return None
 
         else:
             print("Opción inválida.")
@@ -172,7 +172,7 @@ def menu_principal(usuario_actual=None):
             print("8. Administrar usuarios")
             print("9. Indicadores económicos")
 
-        print("0. Salir")
+        print("0. Cerrar sesión")
 
         opcion = input("Opción: ").strip()
 
@@ -221,8 +221,8 @@ def menu_principal(usuario_actual=None):
                 menu_indicadores(usuario_actual)
 
         elif opcion == "0":
-            print("Saliendo de EcoTech.")
-            break
+            print("Sesión cerrada.")
+            return None
 
         else:
             print("Opción inválida.")
