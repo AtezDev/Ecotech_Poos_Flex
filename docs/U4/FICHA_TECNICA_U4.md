@@ -29,6 +29,7 @@ Diagramas en `docs/U4/diagramas/`:
 - `BPMN_P2.drawio` — Revisión y corrección.
 - `BPMN_P3.drawio` — Cierre y resumen.
 - `CASOS_DE_USO_U4.drawio` — Casos de uso con actores Empleado y Administrador.
+- `UML_CLASES_U4.drawio` — Diagrama de clases del dominio (generado desde el código de la rama).
 - `MODELO_BD_U4_v2.drawio` — Modelo de base de datos (pendiente de incluir en el repositorio; ver nota al final).
 
 ## 4. Requerimientos
