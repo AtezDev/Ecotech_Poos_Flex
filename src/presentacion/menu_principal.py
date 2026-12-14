@@ -128,6 +128,7 @@ def menu_empleado_sesion(usuario_actual):
         print("2. Modificar mis datos")
         print("3. Indicadores económicos")
         print("4. Mi cuenta")
+        print("5. Mis horas")
         print("0. Salir")
 
         opcion = input("Opción: ").strip()
@@ -145,6 +146,10 @@ def menu_empleado_sesion(usuario_actual):
             if menu_mi_cuenta(usuario_actual):
                 print("Saliendo de EcoTech.")
                 return True
+
+        elif opcion == "5":
+            from presentacion.menu_horas import menu_mis_horas
+            menu_mis_horas(usuario_actual)
 
         elif opcion == "0":
             print("Saliendo de EcoTech.")
@@ -189,7 +194,7 @@ def menu_principal(usuario_actual=None):
             menu_asignaciones()
 
         elif opcion == "5":
-            menu_registros_tiempo()
+            menu_registros_tiempo(usuario_actual)
 
         elif opcion == "6":
             cargar_datos_de_ejemplo()

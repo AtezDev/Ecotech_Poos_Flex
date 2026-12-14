@@ -38,8 +38,8 @@ def quitar_de_proyecto():
             print("El empleado o el proyecto no existe.")
             return
         quitada = EmpleadoProyectoDAO.desasignar(empleado, proyecto)
-    except IntegrityError:
-        print("No se puede quitar: el empleado tiene registros de tiempo en ese proyecto.")
+    except ValueError as error:
+        print(error)
     except OperationalError:
         print("No se pudo completar la operación.")
     else:

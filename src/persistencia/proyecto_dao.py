@@ -13,9 +13,11 @@ class ProyectoDAO:
         try:
             cursor = conexion.cursor()
             marcador = "?" if obtener_motor() == "sqlite" else "%s"
-            sql = ("INSERT INTO proyecto (nombre, descripcion, fecha_inicio) "
-                   f"VALUES ({marcador}, {marcador}, {marcador})")
-            valores = (proyecto.nombre, proyecto.descripcion, proyecto.fechaInicio.isoformat())
+            sql = ("INSERT INTO proyecto (nombre, descripcion, fecha_inicio, estado, fecha_cierre) "
+                   f"VALUES ({marcador}, {marcador}, {marcador}, {marcador}, {marcador})")
+            valores = (proyecto.nombre, proyecto.descripcion, proyecto.fechaInicio.isoformat(),
+                       proyecto.estado,
+                       proyecto.fecha_cierre.isoformat() if proyecto.fecha_cierre else None)
             cursor.execute(sql, valores)
             nuevo_id = cursor.lastrowid
             conexion.commit()
@@ -29,15 +31,19 @@ class ProyectoDAO:
         conexion = abrir_conexion()
         try:
             cursor = conexion.cursor()
-            cursor.execute("SELECT id, nombre, descripcion, fecha_inicio FROM proyecto ORDER BY id")
+            cursor.execute("SELECT id, nombre, descripcion, fecha_inicio, estado, fecha_cierre "
+                           "FROM proyecto ORDER BY id")
             filas = cursor.fetchall()
         finally:
             conexion.close()
-        proyectos = []
-        for id_proyecto, nombre, descripcion, fecha in filas:
-            proyectos.append(Proyecto(nombre, descripcion,
-                                      date.fromisoformat(str(fecha)), id=id_proyecto))
-        return proyectos
+        return [ProyectoDAO._reconstruir(fila) for fila in filas]
+
+    @staticmethod
+    def _reconstruir(fila):
+        id_proyecto, nombre, descripcion, fecha, estado, cierre = fila
+        return Proyecto(nombre, descripcion, date.fromisoformat(str(fecha)), id=id_proyecto,
+                        estado=estado,
+                        fecha_cierre=date.fromisoformat(str(cierre)) if cierre else None)
 
     @staticmethod
     def buscar_id_por_nombre(nombre):
@@ -62,14 +68,15 @@ class ProyectoDAO:
         try:
             cursor = conexion.cursor()
             marcador = "?" if obtener_motor() == "sqlite" else "%s"
-            sql = f"SELECT id, nombre, descripcion, fecha_inicio FROM proyecto WHERE id = {marcador}"
+            sql = ("SELECT id, nombre, descripcion, fecha_inicio, estado, fecha_cierre "
+                   f"FROM proyecto WHERE id = {marcador}")
             cursor.execute(sql, (id_proyecto,))
             fila = cursor.fetchone()
         finally:
             conexion.close()
         if fila is None:
             return None
-        return Proyecto(fila[1], fila[2], date.fromisoformat(str(fila[3])), id=fila[0])
+        return ProyectoDAO._reconstruir(fila)
 
     @staticmethod
     def actualizar(proyecto):
@@ -80,9 +87,12 @@ class ProyectoDAO:
             cursor = conexion.cursor()
             marcador = "?" if obtener_motor() == "sqlite" else "%s"
             sql = (f"UPDATE proyecto SET nombre = {marcador}, descripcion = {marcador}, "
-                   f"fecha_inicio = {marcador} WHERE id = {marcador}")
+                   f"fecha_inicio = {marcador}, estado = {marcador}, fecha_cierre = {marcador} "
+                   f"WHERE id = {marcador}")
             valores = (proyecto.nombre, proyecto.descripcion,
-                       proyecto.fechaInicio.isoformat(), proyecto.id)
+                       proyecto.fechaInicio.isoformat(), proyecto.estado,
+                       proyecto.fecha_cierre.isoformat() if proyecto.fecha_cierre else None,
+                       proyecto.id)
             cursor.execute(sql, valores)
             filas = cursor.rowcount
             conexion.commit()

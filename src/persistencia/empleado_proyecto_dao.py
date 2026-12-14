@@ -58,6 +58,20 @@ class EmpleadoProyectoDAO:
             conexion.close()
 
     @staticmethod
+    def existe_asignacion(empleado_id, proyecto_id):
+        conexion = abrir_conexion()
+        try:
+            cursor = conexion.cursor()
+            marcador = "?" if obtener_motor() == "sqlite" else "%s"
+            cursor.execute(
+                "SELECT 1 FROM empleado_proyecto "
+                f"WHERE empleado_id = {marcador} AND proyecto_id = {marcador}",
+                (empleado_id, proyecto_id))
+            return cursor.fetchone() is not None
+        finally:
+            conexion.close()
+
+    @staticmethod
     def desasignar(empleado, proyecto):
         if empleado.id is None or proyecto.id is None:
             raise ValueError("Primero debes guardar el empleado y el proyecto.")
@@ -66,6 +80,12 @@ class EmpleadoProyectoDAO:
         try:
             cursor = conexion.cursor()
             marcador = "?" if obtener_motor() == "sqlite" else "%s"
+            # Sin esta comprobación, el borrado dejaría registros sin asignación.
+            cursor.execute(
+                f"SELECT 1 FROM registro_tiempo WHERE empleado_id = {marcador} "
+                f"AND proyecto_id = {marcador}", (empleado.id, proyecto.id))
+            if cursor.fetchone() is not None:
+                raise ValueError("No se puede quitar: el empleado tiene registros de tiempo en ese proyecto.")
             sql = ("DELETE FROM empleado_proyecto "
                    f"WHERE empleado_id = {marcador} AND proyecto_id = {marcador}")
             cursor.execute(sql, (empleado.id, proyecto.id))

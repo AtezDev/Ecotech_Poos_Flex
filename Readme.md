@@ -1021,3 +1021,27 @@ Este documento **amplía el README original**, conserva sus indicaciones de inst
 Para evitar errores de documentación, no confundir **«el profesor mostró la técnica»** con **«la implementamos completa para todas las entidades»**. Todo requisito del UML que aún no tenga código debe permanecer registrado como **pendiente**, nunca desaparecer del diseño.
 
 **EcoTech se construye clase por clase: UML fiel, código entendible, evidencia de pruebas y avances conservados.**
+
+---
+
+## Unidad 4 — Estados de revisión y cierre de proyectos
+
+**Qué cambia:** cada registro de tiempo nace `pendiente`. El administrador lo aprueba o rechaza con motivo; el empleado corrige los rechazados. Un proyecto se cierra solo sin pendientes, y después no admite cambios en sus registros.
+
+**Menús:**
+- Empleado: opción **5. Mis horas** (registrar, ver estados y motivos, corregir rechazados).
+- Administrador: **Registros de tiempo → 8. Revisión y cierre** (pendientes, aprobar o rechazar, resumen aprobado, cerrar proyecto).
+
+**Base de datos:** `registro_tiempo` apunta directo a `empleado` y `proyecto`; `empleado_proyecto` sigue registrando la asignación. Las bases existentes se migran al iniciar (`crear_tablas()` agrega las columnas nuevas y no borra datos). Las bases antiguas conservan la FK compuesta, que sigue siendo compatible.
+
+**Pruebas:**
+```bash
+DB_ENGINE=sqlite PYTHONPATH=src python -m unittest discover -s tests
+```
+Humo en MariaDB (requiere `DB_ENGINE=mysql`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` en `.env`):
+```bash
+python docs/U4/evidencia/smoke_u4.py preparar
+python docs/U4/evidencia/smoke_u4.py verificar
+```
+
+Documentación: `docs/U4/` (requisitos, pruebas, backlog y bitácora, ficha técnica, diagramas).

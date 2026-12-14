@@ -25,6 +25,43 @@ def agregar_columna_rol(cursor, motor):
     )
 
 
+def agregar_columnas_unidad4(cursor, motor):
+    """Migración idempotente: agrega estados y motivos a bases ya creadas.
+
+    Las bases antiguas conservan la FK compuesta de registro_tiempo (SQLite no
+    permite quitarla con ALTER). Esa FK sigue siendo válida porque el servicio
+    exige la asignación antes de guardar un registro.
+    """
+    nuevas = {
+        "proyecto": {
+            "estado": ("TEXT NOT NULL DEFAULT 'activo' CHECK (estado IN ('activo', 'cerrado'))"
+                       if motor == "sqlite" else
+                       "VARCHAR(10) NOT NULL DEFAULT 'activo' CHECK (estado IN ('activo', 'cerrado'))"),
+            "fecha_cierre": "TEXT" if motor == "sqlite" else "DATE",
+        },
+        "registro_tiempo": {
+            "estado": ("TEXT NOT NULL DEFAULT 'pendiente' "
+                       "CHECK (estado IN ('pendiente', 'aprobado', 'rechazado'))"
+                       if motor == "sqlite" else
+                       "VARCHAR(12) NOT NULL DEFAULT 'pendiente' "
+                       "CHECK (estado IN ('pendiente', 'aprobado', 'rechazado'))"),
+            "motivo_rechazo": "TEXT" if motor == "sqlite" else "VARCHAR(500)",
+            "revisado_por": "TEXT" if motor == "sqlite" else "VARCHAR(40)",
+            "fecha_revision": "TEXT" if motor == "sqlite" else "DATE",
+        },
+    }
+    for tabla, columnas_nuevas in nuevas.items():
+        if motor == "sqlite":
+            cursor.execute(f"PRAGMA table_info({tabla})")
+            existentes = {fila[1] for fila in cursor.fetchall()}
+        else:
+            cursor.execute(f"SHOW COLUMNS FROM {tabla}")
+            existentes = {fila[0] for fila in cursor.fetchall()}
+        for columna, definicion in columnas_nuevas.items():
+            if columna not in existentes:
+                cursor.execute(f"ALTER TABLE {tabla} ADD COLUMN {columna} {definicion}")
+
+
 def crear_tablas():
     # Primero comprobamos el esquema: no debemos sobrescribir la base vieja.
     conexion = abrir_conexion()
@@ -79,7 +116,10 @@ def crear_tablas():
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     nombre TEXT NOT NULL,
                     descripcion TEXT NOT NULL,
-                    fecha_inicio TEXT NOT NULL
+                    fecha_inicio TEXT NOT NULL,
+                    estado TEXT NOT NULL DEFAULT 'activo'
+                        CHECK (estado IN ('activo', 'cerrado')),
+                    fecha_cierre TEXT
                 )""",
                 """CREATE TABLE IF NOT EXISTS empleado (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -106,8 +146,13 @@ def crear_tablas():
                     descripcion_tarea TEXT NOT NULL,
                     empleado_id INTEGER NOT NULL,
                     proyecto_id INTEGER NOT NULL,
-                    FOREIGN KEY (empleado_id, proyecto_id)
-                        REFERENCES empleado_proyecto(empleado_id, proyecto_id)
+                    estado TEXT NOT NULL DEFAULT 'pendiente'
+                        CHECK (estado IN ('pendiente', 'aprobado', 'rechazado')),
+                    motivo_rechazo TEXT,
+                    revisado_por TEXT,
+                    fecha_revision TEXT,
+                    FOREIGN KEY (empleado_id) REFERENCES empleado(id),
+                    FOREIGN KEY (proyecto_id) REFERENCES proyecto(id)
                 )""",
                 """CREATE TABLE IF NOT EXISTS usuario (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -145,7 +190,10 @@ def crear_tablas():
                     id INT PRIMARY KEY AUTO_INCREMENT,
                     nombre VARCHAR(100) NOT NULL,
                     descripcion TEXT NOT NULL,
-                    fecha_inicio DATE NOT NULL
+                    fecha_inicio DATE NOT NULL,
+                    estado VARCHAR(10) NOT NULL DEFAULT 'activo'
+                        CHECK (estado IN ('activo', 'cerrado')),
+                    fecha_cierre DATE
                 ) ENGINE=InnoDB""",
                 """CREATE TABLE IF NOT EXISTS empleado (
                     id INT PRIMARY KEY AUTO_INCREMENT,
@@ -172,8 +220,13 @@ def crear_tablas():
                     descripcion_tarea TEXT NOT NULL,
                     empleado_id INT NOT NULL,
                     proyecto_id INT NOT NULL,
-                    FOREIGN KEY (empleado_id, proyecto_id)
-                        REFERENCES empleado_proyecto(empleado_id, proyecto_id)
+                    estado VARCHAR(12) NOT NULL DEFAULT 'pendiente'
+                        CHECK (estado IN ('pendiente', 'aprobado', 'rechazado')),
+                    motivo_rechazo VARCHAR(500),
+                    revisado_por VARCHAR(40),
+                    fecha_revision DATE,
+                    FOREIGN KEY (empleado_id) REFERENCES empleado(id),
+                    FOREIGN KEY (proyecto_id) REFERENCES proyecto(id)
                 ) ENGINE=InnoDB""",
                 """CREATE TABLE IF NOT EXISTS usuario (
                     id INT PRIMARY KEY AUTO_INCREMENT,
@@ -213,6 +266,7 @@ def crear_tablas():
         # Bases creadas en la unidad 2 no tienen la columna rol: la agregamos
         # y asignamos el rol admin a la cuenta reservada existente.
         agregar_columna_rol(cursor, motor)
+        agregar_columnas_unidad4(cursor, motor)
 
         conexion.commit()
     finally:

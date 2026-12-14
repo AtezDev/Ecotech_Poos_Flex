@@ -179,7 +179,8 @@ class TestCrud(unittest.TestCase):
         r = RegistroTiempo(self.fecha, 2, 'Diseño')
         r.registrarTiempo(self.fecha, 2, 'Diseño', e, p)
         RegistroTiempoDAO.insertar(r)
-        with self.assertRaises(sqlite3.IntegrityError):
+        # Con FK directas, la protección es explícita: no se puede quitar la asignación.
+        with self.assertRaisesRegex(ValueError, 'tiene registros de tiempo'):
             EmpleadoProyectoDAO.desasignar(e, p)
 
     def test_14_registro_crud_dao(self):

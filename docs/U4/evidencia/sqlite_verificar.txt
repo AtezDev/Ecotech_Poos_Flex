@@ -1,0 +1,4 @@
+[OK] C8 estado rechazado persiste: obtenido=['Sin evidencia'] esperado=['Sin evidencia']
+[OK] C8 proyecto cerrado persiste: obtenido=('cerrado', datetime.date(2026, 12, 14)) esperado=('cerrado', datetime.date(2026, 12, 14))
+[OK] C8 total aprobado persiste: obtenido=7.0 esperado=7.0
+Total: 3 verificaciones, fallas: 0

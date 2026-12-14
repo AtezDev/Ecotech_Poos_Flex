@@ -217,11 +217,14 @@ class TestEcoTech(unittest.TestCase):
             with self.assertRaises(sqlite3.IntegrityError):
                 conn.execute('INSERT INTO empleado_proyecto (empleado_id, proyecto_id) VALUES (?,?)',(999,999))
 
-    def test_26_composite_fk(self):
+    def test_26_direct_fk_registro_tiempo(self):
+        # registro_tiempo apunta directo a empleado y proyecto (sin FK compuesta).
         e=self.empleado();p=self.proyecto();EmpleadoDAO.insertar(e);ProyectoDAO.insertar(p)
         with closing(abrir_conexion()) as conn:
             with self.assertRaises(sqlite3.IntegrityError):
-                conn.execute('INSERT INTO registro_tiempo (fecha,horas_trabajadas,descripcion_tarea,empleado_id,proyecto_id) VALUES (?,?,?,?,?)',(self.fecha.isoformat(),2,'Tarea',e.id,p.id))
+                conn.execute('INSERT INTO registro_tiempo (fecha,horas_trabajadas,descripcion_tarea,empleado_id,proyecto_id) VALUES (?,?,?,?,?)',(self.fecha.isoformat(),2,'Tarea',e.id,999))
+            with self.assertRaises(sqlite3.IntegrityError):
+                conn.execute('INSERT INTO registro_tiempo (fecha,horas_trabajadas,descripcion_tarea,empleado_id,proyecto_id) VALUES (?,?,?,?,?)',(self.fecha.isoformat(),2,'Tarea',999,p.id))
 
     def test_27_existing_old_employee_schema_guard(self):
         other=Path(self.tmp.name)/'old.db'
