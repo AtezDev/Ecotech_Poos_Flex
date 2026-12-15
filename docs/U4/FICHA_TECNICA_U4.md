@@ -51,7 +51,7 @@ Ver `REQUERIMIENTOS_U4.md`: RF01–RF15, RNF01–RNF10 e historias HU01–HU06.
 
 ## 6. Pruebas
 
-Ver `PRUEBAS_U4.md`. Suite: 234 pruebas OK en SQLite. Humo: 10/10 y 3/3 en SQLite y MariaDB 10.11, con verificación tras reiniciar.
+Ver `PRUEBAS_U4.md`. Suite: 236 pruebas OK en SQLite. Humo: 10/10 y 3/3 en SQLite y MariaDB 10.11, con verificación tras reiniciar.
 
 ## 6.1 Datos de demostración
 

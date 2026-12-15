@@ -249,5 +249,27 @@ class TestCuentasDemo(unittest.TestCase):
         self.assertEqual(UsuarioDAO.buscar_por_nombre('ana').rol, 'empleado')
 
 
+class TestScriptsSQL(unittest.TestCase):
+    RAIZ = Path(__file__).resolve().parents[1] / 'docs' / 'U4' / 'scripts'
+
+    def test_script_sqlite_crea_las_ocho_tablas_con_fk_directas(self):
+        script = (self.RAIZ / 'crear_esquema_sqlite.sql').read_text(encoding='utf-8')
+        self.assertNotIn('compuesta', script.lower())
+        with tempfile.TemporaryDirectory() as tmp:
+            with closing(sqlite3.connect(str(Path(tmp) / 'esquema.db'))) as c:
+                c.executescript(script)
+                tablas = {f[0] for f in c.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'")}
+                self.assertEqual(tablas, {'departamento', 'proyecto', 'empleado', 'empleado_proyecto',
+                                          'registro_tiempo', 'usuario', 'indicador', 'clima'})
+                fks = {(f[3], f[2]) for f in c.execute('PRAGMA foreign_key_list(registro_tiempo)')}
+                self.assertEqual(fks, {('empleado_id', 'empleado'), ('proyecto_id', 'proyecto')})
+
+    def test_scripts_migracion_existen_y_agregan_estados(self):
+        for nombre in ('migracion_unidad4_sqlite.sql', 'migracion_unidad4_mysql.sql'):
+            texto = (self.RAIZ / nombre).read_text(encoding='utf-8')
+            self.assertIn('estado', texto)
+            self.assertIn('motivo_rechazo', texto)
+
+
 if __name__ == '__main__':
     unittest.main()
