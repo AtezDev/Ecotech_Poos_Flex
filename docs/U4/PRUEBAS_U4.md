@@ -6,8 +6,8 @@ Ejecución de referencia: rama `u4-evolucion`, Python 3.13.
 
 | Comando | Resultado |
 |---------|-----------|
-| `DB_ENGINE=sqlite PYTHONPATH=src python -m unittest discover -s tests` | 233 pruebas, OK |
-| `DB_ENGINE=sqlite PYTHONPATH=src python -m unittest tests.test_unidad4` | 15 pruebas, OK |
+| `DB_ENGINE=sqlite PYTHONPATH=src python -m unittest discover -s tests` | 234 pruebas, OK |
+| `DB_ENGINE=sqlite PYTHONPATH=src python -m unittest tests.test_unidad4` | 16 pruebas, OK |
 
 Las 218 pruebas previas se conservan. Se actualizaron cuatro por cambio de regla (ver tabla de correcciones).
 

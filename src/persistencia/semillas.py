@@ -106,6 +106,33 @@ def asegurar_admin_inicial():
     return False
 
 
+# Cuentas de demostración para empleados (guía Unidad 4: un admin y dos empleados).
+# La clave sale de DEMO_EMPLEADO_PASSWORD en .env: nunca se escribe en el código.
+CUENTAS_EMPLEADO_DEMO = [
+    ("ana", "ana.torres@ecotech.cl"),
+    ("luis", "luis.soto@ecotech.cl"),
+]
+
+
+def asegurar_cuentas_empleado_demo():
+    clave = os.getenv("DEMO_EMPLEADO_PASSWORD")
+    if not clave:
+        return 0
+
+    creadas = 0
+    for nombre_usuario, correo in CUENTAS_EMPLEADO_DEMO:
+        if UsuarioDAO.buscar_por_nombre(nombre_usuario) is not None:
+            continue
+        id_empleado = buscar_id_empleado(correo)
+        if id_empleado is None:
+            continue
+        if UsuarioDAO.buscar_por_empleado_id(id_empleado) is not None:
+            continue
+        crear_cuenta(id_empleado, nombre_usuario, clave, rol="empleado")
+        creadas += 1
+    return creadas
+
+
 def cargar_semillas():
     empleados_nuevos = []
     departamentos_nuevos = 0
@@ -140,4 +167,5 @@ def cargar_semillas():
             EmpleadoDAO.actualizar_departamento(empleado)
 
 
+    asegurar_cuentas_empleado_demo()
     return departamentos_nuevos, len(empleados_nuevos)

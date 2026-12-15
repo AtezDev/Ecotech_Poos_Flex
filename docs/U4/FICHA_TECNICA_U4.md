@@ -2,8 +2,11 @@
 
 **Asignatura:** TI3021 Programación Orientada a Objeto Seguro
 **Evaluación:** Formativa N.º 3 — Unidad 4
-**Equipo:** Luckas Araya («ATEZ») y compañero/a *(completar)*
-**Repositorio:** rama `u4-evolucion`
+**Integrante:** Luckas Araya («ATEZ») — trabajo individual
+**Repositorio:** https://github.com/AtezDev/Ecotech_Poos_Flex (rama `u4-evolucion`, fusionada en `main`)
+**Jira:** *(pegar enlace del tablero)*
+**Commit de inicio de Unidad 4:** `44d2b67` (act v6)
+**Commit final:** *(pegar hash al entregar)*
 
 ## 1. Propósito
 
@@ -48,7 +51,11 @@ Ver `REQUERIMIENTOS_U4.md`: RF01–RF15, RNF01–RNF10 e historias HU01–HU06.
 
 ## 6. Pruebas
 
-Ver `PRUEBAS_U4.md`. Suite: 233 pruebas OK en SQLite. Humo: 10/10 y 3/3 en SQLite y MariaDB 10.11, con verificación tras reiniciar.
+Ver `PRUEBAS_U4.md`. Suite: 234 pruebas OK en SQLite. Humo: 10/10 y 3/3 en SQLite y MariaDB 10.11, con verificación tras reiniciar.
+
+## 6.1 Datos de demostración
+
+Un administrador (`admin`, clave en `ADMIN_PASSWORD`) y dos empleados con cuenta (`ana`, `luis`, clave en `DEMO_EMPLEADO_PASSWORD`). Los datos son ficticios y las claves viven solo en `.env`.
 
 ## 7. Revisión crítica de una sugerencia de IA
 
