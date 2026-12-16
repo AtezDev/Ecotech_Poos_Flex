@@ -101,7 +101,6 @@ Modalidad: revisión propia, declarada en esta ficha.
 
 El uso de IA y las decisiones del estudiante están documentados en `docs/USO_DE_IA_Y_DECISIONES.md`.
 
-\newpage
 
 # Pruebas — Unidad 4
 
@@ -167,7 +166,6 @@ El flujo valida proyecto, estado y asignación antes de pedir fecha, horas y tar
 | P1-d flujo válido | Proyecto activo asignado | Devuelve empleado y proyecto | `test_validar_acceso_ok_devuelve_empleado_y_proyecto` |
 | P1-e fallo al guardar | Base que falla al insertar | «No se pudo guardar el registro. No se confirma éxito.» sin detalle interno; no queda registro | `test_fallo_de_guardado_muestra_mensaje_sin_detalles` |
 
-\newpage
 
 # Requerimientos — Unidad 4 (EcoTech Flex)
 
@@ -217,7 +215,6 @@ Documento del equipo. Las reglas provienen de la evaluación formativa N.º 3 (U
 - **HU05 (administrador):** como administrador, quiero cerrar un proyecto solo cuando no queden pendientes. (RF10–RF11)
 - **HU06 (administrador):** como administrador, quiero ver el total aprobado por empleado de un proyecto. (RF13)
 
-\newpage
 
 # Cuadros de descripción de casos de uso — Unidad 4
 
