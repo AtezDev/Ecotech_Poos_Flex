@@ -42,10 +42,14 @@ Nota: `main` ya tiene los cambios previos fusionados directamente; eso no se pue
 4. ¿El modelo físico debe incluir los scripts en el documento o basta con enlazarlos desde el repositorio?
 5. ¿Las pruebas van como tabla en la ficha o también con capturas de la ejecución?
 
-## Checklist final
-- [ ] Preguntas enviadas
-- [ ] Jira con HU01 a HU06, tareas, responsable y evidencia; enlace copiado
-- [ ] PR abierto y revisión propia documentada
-- [ ] Ficha: enlace de Jira, hash final, portada, 3 a 4 páginas
-- [ ] Demo ensayada dos veces
-- [ ] Explicación individual preparada
+## Checklist final (actualizado el 16-dic)
+- [ ] Jira: subtareas de escenarios (18) con el texto de `JIRA_ESCENARIOS_CON_CODIGO.md`
+- [ ] Jira: etiquetas RF/RNF en cada historia; RF01-RF15 y RNF01-RNF10 como tareas vinculadas
+- [ ] Jira: tareas técnicas (9), todo movido a «Sprint 1 · Unidad 4», sprint iniciado, enlace copiado
+- [ ] Pegar enlace de Jira en la ficha y en el anexo C del informe técnico
+- [ ] Revisar tú los diagramas (BPMN P1-P3, modelo físico) en draw.io
+- [ ] Abrir el Pull Request `u4-evolucion` → `main` con revisión propia documentada
+- [ ] Pegar hash final del commit y enlace del PR (anexo C del informe y ficha)
+- [ ] Bitácora de clases 1 y 2 en `BACKLOG_Y_BITACORA_U4.md`
+- [ ] Ensayar la demo dos veces (sección 12.3 del informe)
+- [ ] Repasar `DEFENSA_U4.md` (recuerdo activo)

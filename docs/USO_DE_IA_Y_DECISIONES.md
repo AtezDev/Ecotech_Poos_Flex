@@ -248,3 +248,7 @@ Las sugerencias se evaluaron según los requerimientos y la comprensión del est
 El proyecto fue desarrollado individualmente por el estudiante, quien mantuvo la responsabilidad sobre su implementación, las decisiones técnicas y las verificaciones realizadas en su propio entorno.
 
 ChatGPT fue utilizado como apoyo de aprendizaje, revisión técnica y actualización documental durante ese proceso.
+
+## 8. Unidad 4 (Claude)
+
+En la Unidad 4 se trabajó con Claude en sesiones con acceso al repositorio. Según el historial de Git (`git log 6222d77^..HEAD --format='%h %an %s'`), 20 commits de la rama `u4-evolucion` figuran con autoría de Claude y 2 commits (`49eda97`, `c51d328`) con la autoría del estudiante, que editó él mismo los diagramas UML y de casos de uso. La mayor parte del código y la documentación de la unidad fue escrita por la IA a pedido del estudiante; el estudiante definió el alcance, exigió correcciones (flujo P1, coherencia entre diagramas, código y documentos), armó el backlog en Jira y revisó los resultados. El detalle está en la sección 13 de `docs/U4/ENTREGABLE_U4/INFORME_TECNICO_U4.md`.

@@ -74,7 +74,9 @@ RNF01 hash bcrypt · RNF02 SQL parametrizado · RNF03 permisos en servicios · R
 
 Cada RNF se crea como tarea con el criterio de la tabla de `REQUERIMIENTOS_U4.md` y como evidencia el archivo o prueba que lo cumple.
 
-## F. Escenarios por historia (copiar al final de cada descripción)
+## F. Escenarios por historia
+
+> Versión con descripción, motivo y **código ejecutable verificado** en `JIRA_ESCENARIOS_CON_CODIGO.md`. Esta sección F es el resumen.
 
 Mapa con los diagramas: HU01 = Registrar horas (BPMN P1). HU02 = Consultar motivo y Corregir rechazado (P2). HU03 = Aprobado no editable (P2). HU04 = Revisar, Aprobar, Rechazar, Ingresar motivo (P2). HU05 = Cerrar proyecto y Verificar pendientes (P3). HU06 = Ver resumen (P3).
 

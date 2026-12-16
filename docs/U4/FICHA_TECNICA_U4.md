@@ -99,4 +99,6 @@ Modalidad: revisión propia, declarada en esta ficha.
 
 ## 8. Uso de IA
 
-El uso de IA y las decisiones del estudiante están documentados en `docs/USO_DE_IA_Y_DECISIONES.md`.
+En la Unidad 4 se trabajó con Claude. La declaración detallada (quién escribió qué según el historial de Git, qué decidió y revisó el estudiante, y qué se corrigió) está en la sección 13 de `docs/U4/ENTREGABLE_U4/INFORME_TECNICO_U4.md`. El uso de IA de las unidades 1 a 3 está en `docs/USO_DE_IA_Y_DECISIONES.md`.
+
+**Informe técnico completo:** `docs/U4/ENTREGABLE_U4/INFORME_TECNICO_U4.pdf`.
