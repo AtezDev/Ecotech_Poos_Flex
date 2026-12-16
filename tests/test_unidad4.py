@@ -225,5 +225,51 @@ class TestMigracion(unittest.TestCase):
         self.assertEqual(ProyectoDAO.buscar_por_id(1).estado, 'activo')
 
 
+class TestCuentasDemo(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        os.environ['DB_ENGINE'] = 'sqlite'
+        os.environ['DB_NAME'] = str(Path(self.tmp.name) / 'demo.db')
+        crear_tablas()
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_semillas_crean_dos_cuentas_de_empleado_con_clave_de_entorno(self):
+        from persistencia.semillas import asegurar_cuentas_empleado_demo
+        from persistencia.empleado_dao import EmpleadoDAO as E
+        E.insertar(Empleado('Ana Torres', 'La Serena', '+56911110001', 'ana.torres@ecotech.cl', FECHA, 950000))
+        E.insertar(Empleado('Luis Soto', 'Coquimbo', '+56911110002', 'luis.soto@ecotech.cl', FECHA, 880000))
+        os.environ['DEMO_EMPLEADO_PASSWORD'] = 'Clave demo ficticia 2026'
+        try:
+            self.assertEqual(asegurar_cuentas_empleado_demo(), 2)
+            self.assertEqual(asegurar_cuentas_empleado_demo(), 0)  # idempotente
+        finally:
+            del os.environ['DEMO_EMPLEADO_PASSWORD']
+        self.assertEqual(UsuarioDAO.buscar_por_nombre('ana').rol, 'empleado')
+
+
+class TestScriptsSQL(unittest.TestCase):
+    RAIZ = Path(__file__).resolve().parents[1] / 'docs' / 'U4' / 'scripts'
+
+    def test_script_sqlite_crea_las_ocho_tablas_con_fk_directas(self):
+        script = (self.RAIZ / 'crear_esquema_sqlite.sql').read_text(encoding='utf-8')
+        self.assertNotIn('compuesta', script.lower())
+        with tempfile.TemporaryDirectory() as tmp:
+            with closing(sqlite3.connect(str(Path(tmp) / 'esquema.db'))) as c:
+                c.executescript(script)
+                tablas = {f[0] for f in c.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'")}
+                self.assertEqual(tablas, {'departamento', 'proyecto', 'empleado', 'empleado_proyecto',
+                                          'registro_tiempo', 'usuario', 'indicador', 'clima'})
+                fks = {(f[3], f[2]) for f in c.execute('PRAGMA foreign_key_list(registro_tiempo)')}
+                self.assertEqual(fks, {('empleado_id', 'empleado'), ('proyecto_id', 'proyecto')})
+
+    def test_scripts_migracion_existen_y_agregan_estados(self):
+        for nombre in ('migracion_unidad4_sqlite.sql', 'migracion_unidad4_mysql.sql'):
+            texto = (self.RAIZ / nombre).read_text(encoding='utf-8')
+            self.assertIn('estado', texto)
+            self.assertIn('motivo_rechazo', texto)
+
+
 if __name__ == '__main__':
     unittest.main()

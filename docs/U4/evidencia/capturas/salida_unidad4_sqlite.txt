@@ -1,0 +1,23 @@
+test_semillas_crean_dos_cuentas_de_empleado_con_clave_de_entorno (tests.test_unidad4.TestCuentasDemo.test_semillas_crean_dos_cuentas_de_empleado_con_clave_de_entorno) ... ok
+test_c1_propietario_solo_ve_y_edita_lo_suyo (tests.test_unidad4.TestEstadosYRevision.test_c1_propietario_solo_ve_y_edita_lo_suyo) ... ok
+test_c2_rechazo_con_motivo_y_correccion_vuelve_a_pendiente (tests.test_unidad4.TestEstadosYRevision.test_c2_rechazo_con_motivo_y_correccion_vuelve_a_pendiente) ... ok
+test_c3_aprobado_es_inmutable_para_el_empleado (tests.test_unidad4.TestEstadosYRevision.test_c3_aprobado_es_inmutable_para_el_empleado) ... ok
+test_c4_no_se_cierra_con_pendientes (tests.test_unidad4.TestEstadosYRevision.test_c4_no_se_cierra_con_pendientes) ... ok
+test_c5_resumen_suma_solo_aprobados (tests.test_unidad4.TestEstadosYRevision.test_c5_resumen_suma_solo_aprobados) ... ok
+test_c5b_resumen_sin_aprobados_es_cero (tests.test_unidad4.TestEstadosYRevision.test_c5b_resumen_sin_aprobados_es_cero) ... ok
+test_c6_cierre_valido_bloquea_cambios_y_permite_consultas (tests.test_unidad4.TestEstadosYRevision.test_c6_cierre_valido_bloquea_cambios_y_permite_consultas) ... ok
+test_c7_despues_del_cierre_no_se_corrige_un_rechazado (tests.test_unidad4.TestEstadosYRevision.test_c7_despues_del_cierre_no_se_corrige_un_rechazado) ... ok
+test_c8_estado_persiste_tras_reconectar (tests.test_unidad4.TestEstadosYRevision.test_c8_estado_persiste_tras_reconectar) ... ok
+test_c9_registro_exige_asignacion (tests.test_unidad4.TestEstadosYRevision.test_c9_registro_exige_asignacion) ... ok
+test_empleado_no_puede_registrar_por_otro (tests.test_unidad4.TestEstadosYRevision.test_empleado_no_puede_registrar_por_otro) ... ok
+test_motivo_de_500_caracteres_es_el_maximo (tests.test_unidad4.TestEstadosYRevision.test_motivo_de_500_caracteres_es_el_maximo) ... ok
+test_no_se_puede_desasignar_con_registros_del_par (tests.test_unidad4.TestEstadosYRevision.test_no_se_puede_desasignar_con_registros_del_par) ... ok
+test_rechazo_sin_motivo_no_altera_el_registro (tests.test_unidad4.TestEstadosYRevision.test_rechazo_sin_motivo_no_altera_el_registro) ... ok
+test_base_antigua_gana_columnas_nuevas_sin_perder_datos (tests.test_unidad4.TestMigracion.test_base_antigua_gana_columnas_nuevas_sin_perder_datos) ... ok
+test_script_sqlite_crea_las_ocho_tablas_con_fk_directas (tests.test_unidad4.TestScriptsSQL.test_script_sqlite_crea_las_ocho_tablas_con_fk_directas) ... ok
+test_scripts_migracion_existen_y_agregan_estados (tests.test_unidad4.TestScriptsSQL.test_scripts_migracion_existen_y_agregan_estados) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 12.815s
+
+OK
