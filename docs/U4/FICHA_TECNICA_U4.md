@@ -73,7 +73,7 @@ Commit de inicio y final: ver encabezado. Enlaces: repositorio y Jira.
 
 Tabla completa en `docs/U4/PRUEBAS_U4.md`: caso, entrada, esperado, observado, corrección, motor y versión.
 
-- Suite: 236 pruebas OK en SQLite 3.53.1 (Python 3.13.18).
+- Suite: 241 pruebas OK en SQLite 3.53.1 (Python 3.13.18).
 - Humo: 10/10 y 3/3 en SQLite y MariaDB 10.11, con verificación en un proceso nuevo.
 
 **Mejoras pendientes (no incluidas):** interfaz gráfica; historial completo de versiones (opcional en la guía).

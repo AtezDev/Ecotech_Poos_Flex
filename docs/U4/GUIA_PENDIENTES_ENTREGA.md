@@ -5,7 +5,7 @@ Trabajo individual (Luckas Araya). Todo lo de hoy se hace hoy.
 ## Ya listo en el repositorio
 - Reglas de la Unidad 4 (estados, revisión, corrección, cierre, resumen, protección del cierre).
 - Cuentas de demo: admin, ana, luis (clave en `.env`: `ADMIN_PASSWORD`, `DEMO_EMPLEADO_PASSWORD`).
-- Pruebas: 236 OK en SQLite; 18 de la Unidad 4 incluyen C1 a C9, migración y scripts SQL.
+- Pruebas: 241 OK en SQLite; 18 de la Unidad 4 incluyen C1 a C9, migración y scripts SQL.
 - Humo en MariaDB 10.11 con verificación tras reiniciar (`docs/U4/evidencia/`).
 - Scripts SQL de ambos motores (`docs/U4/scripts/`), generados desde el código.
 - Modelo físico (`docs/U4/diagramas/MODELO_BD_U4_FISICO.drawio`) y UML de clases.
@@ -29,7 +29,7 @@ Trabajo individual (Luckas Araya). Todo lo de hoy se hace hoy.
 Un Pull Request (PR) es una propuesta en GitHub para fusionar una rama en `main`. Se abre desde la rama de trabajo, muestra los cambios y queda registrada la revisión. La guía pide no hacer push directo a `main`.
 1. GitHub > pestaña **Pull requests** > **New pull request**.
 2. Base: `main`. Compare: `u4-evolucion`. Pulsa **Create pull request**.
-3. Título: "Unidad 4: estados de revisión y cierre de proyectos". En la descripción escribe qué cambia y cómo se probó (234/236 pruebas, humo en SQLite y MariaDB).
+3. Título: "Unidad 4: estados de revisión y cierre de proyectos". En la descripción escribe qué cambia y cómo se probó (234/241 pruebas, humo en SQLite y MariaDB).
 4. Como trabajas solo, deja una revisión propia documentada en el PR (qué revisaste, qué corregiste), y confirma con el profesor si eso cumple el criterio 5.
 5. Anota en la ficha el enlace del PR.
 

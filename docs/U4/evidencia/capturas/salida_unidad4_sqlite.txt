@@ -13,11 +13,16 @@ test_empleado_no_puede_registrar_por_otro (tests.test_unidad4.TestEstadosYRevisi
 test_motivo_de_500_caracteres_es_el_maximo (tests.test_unidad4.TestEstadosYRevision.test_motivo_de_500_caracteres_es_el_maximo) ... ok
 test_no_se_puede_desasignar_con_registros_del_par (tests.test_unidad4.TestEstadosYRevision.test_no_se_puede_desasignar_con_registros_del_par) ... ok
 test_rechazo_sin_motivo_no_altera_el_registro (tests.test_unidad4.TestEstadosYRevision.test_rechazo_sin_motivo_no_altera_el_registro) ... ok
+test_fallo_de_guardado_muestra_mensaje_sin_detalles (tests.test_unidad4.TestFlujoP1.test_fallo_de_guardado_muestra_mensaje_sin_detalles) ... ok
+test_validar_acceso_ok_devuelve_empleado_y_proyecto (tests.test_unidad4.TestFlujoP1.test_validar_acceso_ok_devuelve_empleado_y_proyecto) ... ok
+test_validar_acceso_rechaza_empleado_no_asignado (tests.test_unidad4.TestFlujoP1.test_validar_acceso_rechaza_empleado_no_asignado) ... ok
+test_validar_acceso_rechaza_proyecto_cerrado (tests.test_unidad4.TestFlujoP1.test_validar_acceso_rechaza_proyecto_cerrado) ... ok
+test_validar_acceso_rechaza_proyecto_inexistente (tests.test_unidad4.TestFlujoP1.test_validar_acceso_rechaza_proyecto_inexistente) ... ok
 test_base_antigua_gana_columnas_nuevas_sin_perder_datos (tests.test_unidad4.TestMigracion.test_base_antigua_gana_columnas_nuevas_sin_perder_datos) ... ok
 test_script_sqlite_crea_las_ocho_tablas_con_fk_directas (tests.test_unidad4.TestScriptsSQL.test_script_sqlite_crea_las_ocho_tablas_con_fk_directas) ... ok
 test_scripts_migracion_existen_y_agregan_estados (tests.test_unidad4.TestScriptsSQL.test_scripts_migracion_existen_y_agregan_estados) ... ok
 
 ----------------------------------------------------------------------
-Ran 18 tests in 12.815s
+Ran 23 tests in 16.426s
 
 OK

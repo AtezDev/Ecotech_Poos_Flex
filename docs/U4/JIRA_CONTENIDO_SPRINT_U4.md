@@ -73,3 +73,48 @@ Para cada una: **Resumen**, **Descripción** (criterio de aceptación), **Priori
 RNF01 hash bcrypt · RNF02 SQL parametrizado · RNF03 permisos en servicios · RNF04 SQLite y MariaDB · RNF05 secretos en `.env` · RNF06 errores sin detalles internos · RNF07 pruebas sin menú · RNF08 esquema idempotente · RNF09 quién revisó y cuándo · RNF10 README con instalación y migración.
 
 Cada RNF se crea como tarea con el criterio de la tabla de `REQUERIMIENTOS_U4.md` y como evidencia el archivo o prueba que lo cumple.
+
+## F. Escenarios por historia (copiar al final de cada descripción)
+
+Mapa con los diagramas: HU01 = Registrar horas (BPMN P1). HU02 = Consultar motivo y Corregir rechazado (P2). HU03 = Aprobado no editable (P2). HU04 = Revisar, Aprobar, Rechazar, Ingresar motivo (P2). HU05 = Cerrar proyecto y Verificar pendientes (P3). HU06 = Ver resumen (P3).
+
+### HU01
+Ideal: empleado asignado a proyecto activo 1 → elige «Registrar horas», ingresa ID 1, luego fecha, horas y tarea → «Registro enviado para revisión. ID: <n> (estado: pendiente)».
+Completado: horas > 0, fecha AAAA-MM-DD y tarea no vacía → aparece en «Ver mis registros» como pendiente, sin motivo.
+No completado:
+- ID inexistente → «El proyecto no existe.»
+- Proyecto cerrado → «El proyecto está cerrado: no admite cambios en sus registros.»
+- Sin asignación → «El empleado no está asignado al proyecto.»
+- Horas 0 → «Las horas deben ser mayores que cero.»
+- Falla al guardar → «No se pudo guardar el registro. No se confirma éxito.»
+
+### HU02
+Ideal: registro 5 rechazado con motivo «Falta descripción» → en «Ver mis registros» aparece «rechazado» y el motivo.
+Completado: registro rechazado de proyecto activo, corregido y reenviado → «Registro corregido y reenviado: vuelve a estado pendiente.»; queda pendiente sin motivo ni revisor.
+No completado:
+- Registro pendiente → «Solo puedes corregir registros rechazados.»
+- Proyecto cerrado → «El proyecto está cerrado: no admite cambios en sus registros.»
+
+### HU03
+Ideal: registro 5 aprobado → se ve «aprobado» con fecha de revisión.
+Completado: el total del resumen incluye las horas del registro 5.
+No completado: intentar corregir un aprobado → «Los registros aprobados no se pueden editar.»
+
+### HU04
+Ideal: aprobar un pendiente → «Registro <n> marcado como aprobado.»
+Completado: rechazar con motivo de 500 caracteres → «Registro <n> marcado como rechazado.»
+No completado:
+- Rechazo sin motivo → «Un rechazo necesita motivo (máximo 500 caracteres).»; sigue pendiente.
+- Empleado que entra a revisar → «Acción solo para administrador.»
+
+### HU05
+Ideal: proyecto sin pendientes → el administrador lo cierra; queda cerrado con fecha de cierre.
+Completado: solo rechazados (sin pendientes) → el cierre es válido; los rechazados quedan fuera del total.
+No completado:
+- Con 1 pendiente → «No se puede cerrar: hay 1 registro(s) pendiente(s).»; sigue activo.
+- Proyecto ya cerrado → «El proyecto ya está cerrado.»
+
+### HU06
+Ideal: Ana 3 h aprobadas, Luis 4 h aprobadas → «Empleado 1 (Ana Torres): 3.0 h», «Empleado 2 (Luis Soto): 4.0 h», «Total aprobado: 7.0 h».
+Completado: proyecto sin aprobados → «Sin horas aprobadas en este proyecto.» y «Total aprobado: 0.0 h».
+No completado: empleado que consulta el resumen → «Acción solo para administrador.»
