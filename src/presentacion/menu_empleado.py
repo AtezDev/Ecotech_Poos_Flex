@@ -15,6 +15,14 @@ def tipos_errores_bd():
     return sqlite3.IntegrityError, sqlite3.OperationalError
 
 
+def tipos_error_datos():
+    # Un valor que no cabe en la columna lanza DataError (MySQL) o sqlite3.DataError.
+    if obtener_motor() == "mysql":
+        from pymysql.err import DataError
+        return DataError
+    return sqlite3.DataError
+
+
 def solicitar(campo, validador):
     # Una sola función reutiliza TODOS los validadores del Empleado.
     # 'validador' es una función, no un booleano.

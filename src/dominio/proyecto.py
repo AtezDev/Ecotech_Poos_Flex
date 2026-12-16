@@ -3,14 +3,16 @@ from datetime import date
 
 class Proyecto:
     ESTADOS = ("activo", "cerrado")
+    MAX_NOMBRE = 100        # Coincide con VARCHAR(100) en MySQL.
+    MAX_DESCRIPCION = 500   # Límite propio para mantener textos razonables.
 
     def __init__(self, nombre, descripcion, fechaInicio, id=None,
                  estado="activo", fecha_cierre=None):
         # Vista UML: nombre, descripción y fecha de inicio de tipo date.
-        if not isinstance(nombre, str) or not nombre.strip():
-            raise ValueError("El nombre del proyecto es obligatorio.")
-        if not isinstance(descripcion, str) or not descripcion.strip():
-            raise ValueError("La descripción es obligatoria.")
+        if not self.validarNombre(nombre):
+            raise ValueError("El nombre del proyecto es obligatorio (máximo 100 caracteres).")
+        if not self.validarDescripcion(descripcion):
+            raise ValueError("La descripción es obligatoria (máximo 500 caracteres).")
         if type(fechaInicio) is not date:
             raise ValueError("La fecha del proyecto debe ser un date válido.")
         if estado not in self.ESTADOS:
@@ -22,11 +24,19 @@ class Proyecto:
         self.estado = estado
         self.fecha_cierre = fecha_cierre
 
+    @classmethod
+    def validarNombre(cls, nombre):
+        return isinstance(nombre, str) and 0 < len(nombre.strip()) <= cls.MAX_NOMBRE
+
+    @classmethod
+    def validarDescripcion(cls, descripcion):
+        return isinstance(descripcion, str) and 0 < len(descripcion.strip()) <= cls.MAX_DESCRIPCION
+
     def obtenerNombre(self):
         return self.nombre
 
     def cambiarNombre(self, nuevoNombre):
-        if not isinstance(nuevoNombre, str) or not nuevoNombre.strip():
+        if not self.validarNombre(nuevoNombre):
             return False
         self.nombre = nuevoNombre.strip()
         return True
@@ -35,7 +45,7 @@ class Proyecto:
         return self.descripcion
 
     def cambiarDescripcion(self, nuevaDescripcion):
-        if not isinstance(nuevaDescripcion, str) or not nuevaDescripcion.strip():
+        if not self.validarDescripcion(nuevaDescripcion):
             return False
         self.descripcion = nuevaDescripcion.strip()
         return True

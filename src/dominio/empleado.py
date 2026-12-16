@@ -5,6 +5,7 @@ from dominio.proyecto import Proyecto
 
 
 class Empleado:
+    FECHA_CONTRATO_MINIMA = date(2000, 1, 1)
     # Estos atributos vienen de las vistas 1 y 3 del UML final.
     # El ID comienza en None: la base de datos lo crea con INSERT.
     def __init__(self, nombre, direccion, telefono,
@@ -59,6 +60,8 @@ class Empleado:
         # En los objetos usamos date; convertir texto a date le corresponde al menú.
         if type(fecha) is not date:
             raise ValueError("La fecha de contrato debe ser un date válido.")
+        if not Empleado.FECHA_CONTRATO_MINIMA <= fecha <= date.today():
+            raise ValueError("La fecha de contrato debe estar entre el 1 de enero de 2000 y hoy.")
         return fecha
 
     @staticmethod
