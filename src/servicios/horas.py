@@ -45,23 +45,38 @@ def _exigir_propietario_o_admin(usuario, registro):
 
 # --- Empleado ---------------------------------------------------------------
 
-def registrar_horas(usuario, id_empleado, id_proyecto, fecha, horas, tarea):
+MSG_NO_GUARDADO = "No se pudo guardar el registro. No se confirma éxito."
+
+
+def validar_acceso_proyecto(usuario, id_empleado, id_proyecto):
+    """Primer paso del flujo P1: el proyecto existe, está activo y el empleado está asignado.
+
+    Se llama antes de pedir fecha, horas y tarea. Devuelve el proyecto y el empleado.
+    """
     exigir_sesion(usuario)
     if not _es_admin(usuario) and id_empleado != usuario.empleado_id:
         raise PermissionError("Solo puedes registrar tus propias horas.")
-
     empleado = EmpleadoDAO.buscar_por_id(id_empleado)
     if empleado is None:
         raise ValueError("El empleado no existe.")
     proyecto = _proyecto_activo(id_proyecto)
     if not EmpleadoProyectoDAO.existe_asignacion(id_empleado, id_proyecto):
         raise ValueError(MSG_NO_ASIGNADO)
+    return empleado, proyecto
+
+
+def registrar_horas(usuario, id_empleado, id_proyecto, fecha, horas, tarea):
+    empleado, proyecto = validar_acceso_proyecto(usuario, id_empleado, id_proyecto)
 
     registro = RegistroTiempo(fecha, horas, tarea)
     if not registro.registrarTiempo(fecha, horas, tarea, empleado, proyecto):
         raise ValueError("Datos de registro no válidos.")
     # Todo registro nuevo entra como pendiente (estado por defecto).
-    return RegistroTiempoDAO.insertar(registro)
+    try:
+        return RegistroTiempoDAO.insertar(registro)
+    except Exception:
+        # RNF06: no se muestran detalles internos de la base al usuario.
+        raise RuntimeError(MSG_NO_GUARDADO)
 
 
 def mis_registros(usuario):

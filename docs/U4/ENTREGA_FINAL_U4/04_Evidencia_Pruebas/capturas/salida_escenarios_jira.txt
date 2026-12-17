@@ -1,0 +1,19 @@
+[OK] HU01 · Escenario ideal
+[OK] HU01 · Escenario completado
+[OK] HU01 · Escenario no completado
+[OK] HU02 · Escenario ideal
+[OK] HU02 · Escenario completado
+[OK] HU02 · Escenario no completado
+[OK] HU03 · Escenario ideal
+[OK] HU03 · Escenario completado
+[OK] HU03 · Escenario no completado
+[OK] HU04 · Escenario ideal
+[OK] HU04 · Escenario completado
+[OK] HU04 · Escenario no completado
+[OK] HU05 · Escenario ideal
+[OK] HU05 · Escenario completado
+[OK] HU05 · Escenario no completado
+[OK] HU06 · Escenario ideal
+[OK] HU06 · Escenario completado
+[OK] HU06 · Escenario no completado
+18/18 escenarios OK

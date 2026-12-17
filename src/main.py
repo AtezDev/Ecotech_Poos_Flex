@@ -14,7 +14,7 @@ from persistencia.proyecto_dao import ProyectoDAO
 from persistencia.registro_tiempo_dao import RegistroTiempoDAO
 from persistencia.empleado_proyecto_dao import EmpleadoProyectoDAO
 
-from presentacion.menu_empleado import listar_empleados, tipos_errores_bd
+from presentacion.menu_empleado import listar_empleados, tipos_error_datos, tipos_errores_bd
 from presentacion.menu_principal import menu_principal
 from presentacion.menu_usuario import (
     menu_acceso,
@@ -114,6 +114,29 @@ def demostrar_relaciones():
     )
 
 
+def ejecutar_aplicacion():
+    # Cerrar sesión vuelve a menu_acceso(); solo la opción 0 de acceso termina el programa.
+    DataError = tipos_error_datos()
+
+    while True:
+        usuario_actual = menu_acceso()
+
+        if usuario_actual is None:
+            return
+
+        print(f"Sesión: {usuario_actual.nombre_usuario}")
+
+        if not mostrar_empleado_vinculado(usuario_actual):
+            continue
+
+        try:
+            menu_principal(usuario_actual)
+        except DataError:
+            # Red de seguridad: la validación ya limita el largo, pero si algo llega
+            # más largo que la columna, se avisa y se vuelve al acceso sin caer.
+            print("Un dato es demasiado largo para la base. Vuelve a iniciar sesión e intenta con un texto más corto.")
+
+
 def main():
     # main.py coordina: no hace validaciones de nombre
     # ni escribe instrucciones SQL.
@@ -145,19 +168,7 @@ def main():
         listar_empleados()
 
     else:
-        usuario_actual = menu_acceso()
-
-        if usuario_actual is None:
-            return
-
-        print(f"Sesión: {usuario_actual.nombre_usuario}")
-
-        if not mostrar_empleado_vinculado(usuario_actual):
-            return
-
-        menu_principal(usuario_actual)
-
-        usuario_actual = None
+        ejecutar_aplicacion()
 
 
 if __name__ == "__main__":

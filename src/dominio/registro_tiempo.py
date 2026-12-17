@@ -7,6 +7,7 @@ class RegistroTiempo:
     # Estados de la Unidad 4: pendiente -> aprobado | rechazado -> (corregido) pendiente.
     ESTADOS = ("pendiente", "aprobado", "rechazado")
     MAX_MOTIVO = 500
+    MAX_TAREA = 500  # Límite para la descripción de la tarea.
 
     def __init__(self, fecha, horasTrabajadas, descripcionTarea, id=None,
                  estado="pendiente", motivo_rechazo=None, revisado_por=None,
@@ -16,8 +17,8 @@ class RegistroTiempo:
             raise ValueError("La fecha del registro debe ser un date válido.")
         if not self.validarHoras(horasTrabajadas):
             raise ValueError("Las horas deben ser mayores que cero.")
-        if not isinstance(descripcionTarea, str) or not descripcionTarea.strip():
-            raise ValueError("La tarea es obligatoria.")
+        if not self.validarTarea(descripcionTarea):
+            raise ValueError("La tarea es obligatoria (máximo 500 caracteres).")
         if estado not in self.ESTADOS:
             raise ValueError("Estado de registro no válido.")
         self.id = id
@@ -61,8 +62,12 @@ class RegistroTiempo:
     def obtenerDescripcionTarea(self):
         return self.descripcionTarea
 
+    @classmethod
+    def validarTarea(cls, tarea):
+        return isinstance(tarea, str) and 0 < len(tarea.strip()) <= cls.MAX_TAREA
+
     def cambiarDescripcionTarea(self, nuevaDescripcion):
-        if not isinstance(nuevaDescripcion, str) or not nuevaDescripcion.strip():
+        if not self.validarTarea(nuevaDescripcion):
             return False
         self.descripcionTarea = nuevaDescripcion.strip()
         return True
@@ -71,7 +76,7 @@ class RegistroTiempo:
                         empleado, proyecto):
         if type(fecha) is not date or not self.validarHoras(horasTrabajadas):
             return False
-        if not isinstance(descripcionTarea, str) or not descripcionTarea.strip():
+        if not self.validarTarea(descripcionTarea):
             return False
         if not isinstance(empleado, Empleado) or not isinstance(proyecto, Proyecto):
             return False

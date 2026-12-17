@@ -7,7 +7,7 @@
 
 **Estado de GitHub comprobado al preparar esta carpeta:** rama `main`, último commit visible `03308d6` (*Actualizacion CRUD*, 17 de noviembre de 2026). El estudiante confirmó que las **44 pruebas originales terminaron en `OK` en Windows** y que el `push` de la fusión fue exitoso.
 
-**Clase 6 (19 de noviembre):** `Usuario`, `usuario_dao.py`, `servicios/autenticacion.py` (bcrypt), `menu_usuario.py` y login previo al menú principal. Cuenta `admin` creada desde la opción 3 con `ADMIN_PASSWORD` del `.env` (el nombre `admin` está reservado), sin duplicar semillas ni cuentas (`--demo` tampoco duplica). **161 pruebas OK** en la Clase 6 (SQLite); la suite actual tiene **218 pruebas OK**. Comprobado también en MariaDB 10.11 (ver `docs/VERIFICACION_UML_ORIGINAL.md` y `docs/VERIFICACION_GUIA_REPASO_CLASE6.md`).
+**Clase 6 (19 de noviembre):** `Usuario`, `usuario_dao.py`, `servicios/autenticacion.py` (bcrypt), `menu_usuario.py` y login previo al menú principal. Cuenta `admin` creada desde la opción 3 con `ADMIN_PASSWORD` del `.env` (el nombre `admin` está reservado), sin duplicar semillas ni cuentas (`--demo` tampoco duplica). **161 pruebas OK** en la Clase 6 (SQLite); la suite actual tiene **230 pruebas OK**. Comprobado también en MariaDB 10.11 (ver `docs/VERIFICACION_UML_ORIGINAL.md` y `docs/VERIFICACION_GUIA_REPASO_CLASE6.md`).
 
 **Ampliación de la Clase 5 (17 de noviembre, noche):** el gerente como llave foránea a `empleado` (decisión del profesor), el departamento visible al listar o buscar un empleado, la relación Empleado–Departamento guardada y recuperada (`actualizar_departamento`, `buscar_con_empleados`), y reportes con herencia y polimorfismo (`dominio/reporte.py`). la propiedad `departamento` con setter validado (Paso 5), `imprimir_reportes()` y las **semillas** (`persistencia/semillas.py`, opción 6 del menú principal). Pasaron **94/94 pruebas en SQLite** (Linux) y un recorrido contra MariaDB 10.11 (incluida la llave circular `gerente_id` y las semillas dos veces); **falta ejecutarlas en tu Windows**.
 
@@ -740,8 +740,13 @@ Abre el **menú principal** con todas las entidades:
 4. Asignaciones
 5. Registros de tiempo
 6. Cargar datos de ejemplo (semillas)
-0. Salir
+7. Mi cuenta
+8. Administrar usuarios
+9. Indicadores económicos
+0. Cerrar sesión
 ```
+
+`0. Cerrar sesión` vuelve al menú de acceso sin cerrar el programa. Desde el menú de acceso, la opción `0` sí termina el programa.
 
 La opción **1. Empleados** abre el menú de empleados, cuyas opciones son:
 
@@ -762,6 +767,8 @@ La opción **1. Empleados** abre el menú de empleados, cuyas opciones son:
 ```
 
 En cada submenú, la opción `0` vuelve al menú principal.
+
+Límites de entrada: nombre de departamento hasta 100 caracteres; nombre de proyecto hasta 100; descripción de proyecto y tarea de registro hasta 500; fecha de contrato entre el 1 de enero de 2000 y hoy; nombre de usuario hasta 40. Si un dato igual supera el límite de la base, el programa avisa y vuelve al acceso en lugar de cerrarse.
 
 Para consultar empleados sin registrar nuevos:
 
@@ -801,7 +808,7 @@ python -m compileall -q src
 python -m unittest discover -s tests -v
 ```
 
-La versión actual contiene **218 pruebas** repartidas en 12 archivos de `tests/` (incluye las de validación de entradas, respaldo de la API y clima). En SQLite/Linux, `unittest discover` dio **218/218 `OK`** en la última ejecución. La tabla `usuario` con registro y login se probó además contra MariaDB 10.11. Las pruebas del menú usan `COMANDO_MENU` para abrir `menu_principal()` sin pasar por el login. La ejecución en Windows y la comprobación contra MySQL/WampServer de tu equipo siguen pendientes.
+La versión actual contiene **230 pruebas** repartidas en 13 archivos de `tests/` (incluye las de validación de entradas, respaldo de la API y clima). En SQLite/Linux, `unittest discover` dio **230/230 `OK`** en la última ejecución. La tabla `usuario` con registro y login se probó además contra MariaDB 10.11. Las pruebas del menú usan `COMANDO_MENU` para abrir `menu_principal()` sin pasar por el login. La ejecución en Windows y la comprobación contra MySQL/WampServer de tu equipo siguen pendientes.
 
 Las pruebas cubren, entre otros aspectos:
 
@@ -1055,24 +1062,88 @@ Estos riesgos no se corrigieron en la versión entregada. Son decisiones pendien
 
 ---
 
-## Unidad 4 — Estados de revisión y cierre de proyectos
+## 15. Unidad 4 — Revisión, corrección y cierre de horas
 
-**Qué cambia:** cada registro de tiempo nace `pendiente`. El administrador lo aprueba o rechaza con motivo; el empleado corrige los rechazados. Un proyecto se cierra solo sin pendientes, y después no admite cambios en sus registros.
+EcoTech Flex permite que los empleados registren horas en proyectos asignados. En la Unidad 4 esas horas pasan por una revisión: quedan **pendientes**, el administrador las **aprueba** o **rechaza** con motivo, el empleado **corrige** los rechazados, y el administrador **cierra** el proyecto cuando no quedan pendientes.
 
-**Menús:**
-- Empleado: opción **5. Mis horas** (registrar, ver estados y motivos, corregir rechazados).
-- Administrador: **Registros de tiempo → 8. Revisión y cierre** (pendientes, aprobar o rechazar, resumen aprobado, cerrar proyecto).
+### 15.1 Cómo se usa
 
-**Base de datos:** `registro_tiempo` apunta directo a `empleado` y `proyecto`; `empleado_proyecto` sigue registrando la asignación. Las bases existentes se migran al iniciar (`crear_tablas()` agrega las columnas nuevas y no borra datos). Las bases antiguas conservan la FK compuesta, que sigue siendo compatible.
+**Empleado (opción 5, «Mis horas»):**
+1. **Registrar horas:** ingresa primero el ID del proyecto. El sistema verifica que exista, que esté activo y que estés asignado. Solo después pide fecha, horas y tarea. El registro queda `pendiente`.
+2. **Ver mis registros y estados:** muestra estado y motivo de cada registro.
+3. **Corregir registro rechazado:** solo para registros rechazados de proyectos activos. Al reenviar, vuelven a `pendiente`.
 
-**Pruebas:**
+**Administrador (opción 5, «Registros de tiempo», luego 8, «Revisión y cierre»):**
+1. **Ver pendientes.**
+2. **Aprobar o rechazar:** el rechazo exige motivo de 1 a 500 caracteres.
+3. **Ver resumen:** suma solo las horas aprobadas, por empleado y en total.
+4. **Cerrar proyecto:** solo si no hay pendientes. Un proyecto cerrado no admite altas, correcciones ni revisiones.
+
+### 15.2 Reglas y mensajes
+
+| Situación | Mensaje |
+|-----------|---------|
+| Proyecto inexistente | `El proyecto no existe.` |
+| Proyecto cerrado | `El proyecto está cerrado: no admite cambios en sus registros.` |
+| Empleado no asignado | `El empleado no está asignado al proyecto.` |
+| Horas no válidas | `Las horas deben ser mayores que cero.` |
+| Registro guardado | `Registro enviado para revisión. ID: <n> (estado: pendiente)` |
+| Fallo al guardar | `No se pudo guardar el registro. No se confirma éxito.` (sin detalles internos) |
+| Corregir un aprobado | `Los registros aprobados no se pueden editar.` |
+| Corregir algo que no está rechazado | `Solo puedes corregir registros rechazados.` |
+| Rechazo sin motivo | `Un rechazo necesita motivo (máximo 500 caracteres).` |
+| Cierre con pendientes | `No se puede cerrar: hay N registro(s) pendiente(s).` |
+| Acción de administrador por un empleado | `Acción solo para administrador.` |
+
+### 15.3 Base de datos
+
+- `registro_tiempo` apunta directo a `empleado` y `proyecto`. Tiene `estado`, `motivo_rechazo`, `revisado_por` y `fecha_revision`.
+- `empleado_proyecto` registra la asignación.
+- `proyecto` tiene `estado` (`activo` o `cerrado`) y `fecha_cierre`.
+- `crear_tablas()` agrega las columnas nuevas a bases antiguas sin borrar datos. Las bases antiguas conservan la FK compuesta, que sigue siendo compatible.
+- Scripts para crear o migrar la base, en ambos motores: `docs/U4/scripts/`.
+
+### 15.4 Límites de texto y sesión
+
+- Nombre de proyecto: máximo 100 caracteres. Descripción: máximo 500. Tarea: máximo 500. Motivo de rechazo: máximo 500.
+- Cerrar sesión vuelve al menú de acceso. Solo la opción 0 de ese menú termina el programa.
+- Los errores de datos (por ejemplo, un valor que no cabe en la columna) se capturan y se muestran como mensaje, sin cortar la aplicación.
+
+### 15.5 Cuentas de demostración
+
+Las semillas (opción 3 del menú de acceso) crean departamentos y empleados ficticios, y dos cuentas de empleado (`ana` y `luis`) si está definida `DEMO_EMPLEADO_PASSWORD`. El administrador usa `ADMIN_PASSWORD`. Las claves van en `.env`, que no se sube al repositorio.
+
+Las semillas no crean proyectos. Para probar el flujo, crea un proyecto en **Proyectos** y asígnale empleados en **Asignaciones**.
+
+### 15.6 Cómo correr
+
+```bash
+pip install -r requirements.txt
+cp .env.example .env        # edita las claves; no subas .env
+PYTHONPATH=src python src/main.py
+```
+
+Pruebas (253 en total, 23 de la Unidad 4):
+
 ```bash
 DB_ENGINE=sqlite PYTHONPATH=src python -m unittest discover -s tests
+DB_ENGINE=sqlite PYTHONPATH=src python -m unittest tests.test_unidad4
 ```
-Humo en MariaDB (requiere `DB_ENGINE=mysql`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` en `.env`):
+
+Humo en MariaDB (requiere `DB_ENGINE=mysql` y las variables `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` en `.env`):
+
 ```bash
 python docs/U4/evidencia/smoke_u4.py preparar
 python docs/U4/evidencia/smoke_u4.py verificar
 ```
 
-Documentación: `docs/U4/` (requisitos, pruebas, backlog y bitácora, ficha técnica, diagramas).
+### 15.7 Documentación de la Unidad 4
+
+- `docs/U4/REQUERIMIENTOS_U4.md`: RF01 a RF15, RNF01 a RNF10, historias HU01 a HU06.
+- `docs/U4/CUADROS_DESCRIPCION_CU_U4.md`: casos de uso y trazabilidad requisito → caso → clase → prueba.
+- `docs/U4/diagramas/`: BPMN de los procesos P1 a P3, casos de uso, UML de clases y modelo físico de la base.
+- `docs/U4/PRUEBAS_U4.md`: pruebas, casos mínimos C1 a C9, flujo P1 y correcciones.
+- `docs/U4/FICHA_TECNICA_U4.md` y `.docx`: ficha técnica de la entrega.
+- `docs/U4/JIRA_CONTENIDO_SPRINT_U4.md`: épica, historias, escenarios y tareas para Jira.
+- `docs/U4/BACKLOG_Y_BITACORA_U4.md`: backlog de la iteración y bitácora.
+- `docs/U4/evidencia/`: capturas y salidas de las pruebas.

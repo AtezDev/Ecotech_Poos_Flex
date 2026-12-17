@@ -6,8 +6,8 @@ Ejecución de referencia: rama `u4-evolucion`, Python 3.13.18, SQLite 3.53.1, Ma
 
 | Comando | Resultado |
 |---------|-----------|
-| `DB_ENGINE=sqlite PYTHONPATH=src python3 -m unittest discover -s tests` | 236 pruebas, OK |
-| `DB_ENGINE=sqlite PYTHONPATH=src python3 -m unittest tests.test_unidad4` | 18 pruebas, OK |
+| `DB_ENGINE=sqlite PYTHONPATH=src python3 -m unittest discover -s tests` | 253 pruebas, OK |
+| `DB_ENGINE=sqlite PYTHONPATH=src python3 -m unittest tests.test_unidad4` | 23 pruebas, OK |
 
 Las 218 pruebas previas se conservan. Se actualizaron cuatro por cambio de regla (ver tabla de correcciones).
 
@@ -49,3 +49,15 @@ Evidencia: `docs/U4/evidencia/` (`sqlite_preparar.txt`, `sqlite_verificar.txt`, 
 ## Reinicio de la aplicación
 
 Verificado con `docs/U4/evidencia/smoke_u4.py verificar`, que lee la base desde un proceso nuevo, en SQLite y MariaDB.
+
+## Flujo P1 (registro de horas, según BPMN_P1)
+
+El flujo valida proyecto, estado y asignación antes de pedir fecha, horas y tarea. Si el guardado falla, se muestra un mensaje sin detalles internos.
+
+| Caso | Entrada | Esperado | Prueba |
+|------|---------|----------|--------|
+| P1-a proyecto inexistente | ID 9999 | «El proyecto no existe.» | `test_validar_acceso_rechaza_proyecto_inexistente` |
+| P1-b proyecto cerrado | ID de proyecto cerrado | «El proyecto está cerrado: no admite cambios en sus registros.» | `test_validar_acceso_rechaza_proyecto_cerrado` |
+| P1-c no asignado | Proyecto sin asignación de Ana | «El empleado no está asignado al proyecto.» | `test_validar_acceso_rechaza_empleado_no_asignado` |
+| P1-d flujo válido | Proyecto activo asignado | Devuelve empleado y proyecto | `test_validar_acceso_ok_devuelve_empleado_y_proyecto` |
+| P1-e fallo al guardar | Base que falla al insertar | «No se pudo guardar el registro. No se confirma éxito.» sin detalle interno; no queda registro | `test_fallo_de_guardado_muestra_mensaje_sin_detalles` |

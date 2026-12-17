@@ -1,33 +1,107 @@
-<mxfile host="app.diagrams.net"><diagram name="P2 · Revisión de registros y corrección (nuevo)" id="bpmn"><mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" math="0" shadow="0"><root><mxCell id="0"/><mxCell id="1" parent="0"/>
-<mxCell id="32" value="P2 · Revisión de registros y corrección (nuevo)" style="text;html=1;fontSize=18;fontStyle=1;align=left;" vertex="1" parent="1"><mxGeometry x="0" y="-10" width="1920" height="30" as="geometry"/></mxCell>
-<mxCell id="2" value="Administrador" style="swimlane;horizontal=0;startSize=130;fillColor=#F7F8FA;strokeColor=#D5DAE1;html=1;fontStyle=1;fontSize=13;" vertex="1" parent="1"><mxGeometry x="0" y="40" width="1920" height="150" as="geometry"/></mxCell>
-<mxCell id="3" value="Empleado" style="swimlane;horizontal=0;startSize=130;fillColor=#F7F8FA;strokeColor=#D5DAE1;html=1;fontStyle=1;fontSize=13;" vertex="1" parent="1"><mxGeometry x="0" y="190" width="1920" height="150" as="geometry"/></mxCell>
-<mxCell id="4" value="Sistema" style="swimlane;horizontal=0;startSize=130;fillColor=#F7F8FA;strokeColor=#D5DAE1;html=1;fontStyle=1;fontSize=13;" vertex="1" parent="1"><mxGeometry x="0" y="340" width="1920" height="150" as="geometry"/></mxCell>
-<mxCell id="5" value="Inicio: registro pendiente" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E7F6EC;strokeColor=#8BCB9F;fontSize=12;" vertex="1" parent="2"><mxGeometry x="160" y="58" width="34" height="34" as="geometry"/></mxCell>
-<mxCell id="6" value="Lista los pendientes" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontSize=12;" vertex="1" parent="2"><mxGeometry x="330" y="45" width="150" height="60" as="geometry"/></mxCell>
-<mxCell id="7" value="¿Aprueba el registro?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF6E0;strokeColor=#E8C36A;fontSize=12;" vertex="1" parent="2"><mxGeometry x="500" y="33" width="150" height="84" as="geometry"/></mxCell>
-<mxCell id="8" value="Guarda aprobado, responsable y fecha" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontSize=12;" vertex="1" parent="4"><mxGeometry x="670" y="45" width="150" height="60" as="geometry"/></mxCell>
-<mxCell id="9" value="Fin: aprobado (inmutable)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FDECEC;strokeColor=#C62828;strokeWidth=3;fontSize=12;" vertex="1" parent="4"><mxGeometry x="840" y="58" width="34" height="34" as="geometry"/></mxCell>
-<mxCell id="10" value="Escribe motivo (máx. 500)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontSize=12;" vertex="1" parent="2"><mxGeometry x="670" y="45" width="150" height="60" as="geometry"/></mxCell>
-<mxCell id="11" value="¿Motivo válido?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF6E0;strokeColor=#E8C36A;fontSize=12;" vertex="1" parent="4"><mxGeometry x="840" y="33" width="150" height="84" as="geometry"/></mxCell>
-<mxCell id="12" value="Guarda rechazado y motivo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontSize=12;" vertex="1" parent="4"><mxGeometry x="1010" y="45" width="150" height="60" as="geometry"/></mxCell>
-<mxCell id="13" value="Consulta estado y motivo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontSize=12;" vertex="1" parent="3"><mxGeometry x="1180" y="45" width="150" height="60" as="geometry"/></mxCell>
-<mxCell id="14" value="¿Proyecto activo?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF6E0;strokeColor=#E8C36A;fontSize=12;" vertex="1" parent="4"><mxGeometry x="1350" y="33" width="150" height="84" as="geometry"/></mxCell>
-<mxCell id="15" value="Corrige el registro" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontSize=12;" vertex="1" parent="3"><mxGeometry x="1520" y="45" width="150" height="60" as="geometry"/></mxCell>
-<mxCell id="16" value="Reenvía: vuelve a pendiente" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontSize=12;" vertex="1" parent="4"><mxGeometry x="1690" y="45" width="150" height="60" as="geometry"/></mxCell>
-<mxCell id="17" value="Fin: cerrado sin corrección" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FDECEC;strokeColor=#C62828;strokeWidth=3;fontSize=12;" vertex="1" parent="4"><mxGeometry x="1520" y="58" width="34" height="34" as="geometry"/></mxCell>
-<mxCell id="18" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;endArrow=block;endFill=1;strokeColor=#8A94A6;fontColor=#5A626E;" edge="1" parent="1" source="5" target="6"><mxGeometry relative="1" as="geometry"/></mxCell>
-<mxCell id="19" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;endArrow=block;endFill=1;strokeColor=#8A94A6;fontColor=#5A626E;" edge="1" parent="1" source="6" target="7"><mxGeometry relative="1" as="geometry"/></mxCell>
-<mxCell id="20" value="Sí" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;endArrow=block;endFill=1;strokeColor=#8A94A6;fontColor=#5A626E;" edge="1" parent="1" source="7" target="8"><mxGeometry relative="1" as="geometry"/></mxCell>
-<mxCell id="21" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;endArrow=block;endFill=1;strokeColor=#8A94A6;fontColor=#5A626E;" edge="1" parent="1" source="8" target="9"><mxGeometry relative="1" as="geometry"/></mxCell>
-<mxCell id="22" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;endArrow=block;endFill=1;strokeColor=#8A94A6;fontColor=#5A626E;" edge="1" parent="1" source="7" target="10"><mxGeometry relative="1" as="geometry"/></mxCell>
-<mxCell id="23" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;endArrow=block;endFill=1;strokeColor=#8A94A6;fontColor=#5A626E;" edge="1" parent="1" source="10" target="11"><mxGeometry relative="1" as="geometry"/></mxCell>
-<mxCell id="24" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;endArrow=block;endFill=1;strokeColor=#8A94A6;fontColor=#5A626E;" edge="1" parent="1" source="11" target="10"><mxGeometry relative="1" as="geometry"/></mxCell>
-<mxCell id="25" value="Sí" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;endArrow=block;endFill=1;strokeColor=#8A94A6;fontColor=#5A626E;" edge="1" parent="1" source="11" target="12"><mxGeometry relative="1" as="geometry"/></mxCell>
-<mxCell id="26" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;endArrow=block;endFill=1;strokeColor=#8A94A6;fontColor=#5A626E;" edge="1" parent="1" source="12" target="13"><mxGeometry relative="1" as="geometry"/></mxCell>
-<mxCell id="27" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;endArrow=block;endFill=1;strokeColor=#8A94A6;fontColor=#5A626E;" edge="1" parent="1" source="13" target="14"><mxGeometry relative="1" as="geometry"/></mxCell>
-<mxCell id="28" value="Sí" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;endArrow=block;endFill=1;strokeColor=#8A94A6;fontColor=#5A626E;" edge="1" parent="1" source="14" target="15"><mxGeometry relative="1" as="geometry"/></mxCell>
-<mxCell id="29" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;endArrow=block;endFill=1;strokeColor=#8A94A6;fontColor=#5A626E;" edge="1" parent="1" source="14" target="17"><mxGeometry relative="1" as="geometry"/></mxCell>
-<mxCell id="30" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;endArrow=block;endFill=1;strokeColor=#8A94A6;fontColor=#5A626E;" edge="1" parent="1" source="15" target="16"><mxGeometry relative="1" as="geometry"/></mxCell>
-<mxCell id="31" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;endArrow=block;endFill=1;strokeColor=#8A94A6;fontColor=#5A626E;" edge="1" parent="1" source="16" target="6"><mxGeometry relative="1" as="geometry"/></mxCell>
-</root></mxGraphModel></diagram></mxfile>
+<mxfile host="app.diagrams.net">
+  <diagram name="Página-1" id="YEObAohazk5dnuW7N0-r">
+    <mxGraphModel dx="1515" dy="873" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=left;fontStyle=1;fontSize=15;" value="P2 · Revisión y corrección (nuevo)" vertex="1">
+          <mxGeometry height="30" width="1100" x="10" y="5" as="geometry" />
+        </mxCell>
+        <mxCell id="lane0" parent="1" style="rounded=0;fillColor=none;strokeColor=#999999;align=left;verticalAlign=top;spacingLeft=8;fontStyle=1;fontSize=13;" value="Administrador" vertex="1">
+          <mxGeometry height="230" width="1680" x="10" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="lane1" parent="1" style="rounded=0;fillColor=none;strokeColor=#999999;align=left;verticalAlign=top;spacingLeft=8;fontStyle=1;fontSize=13;" value="Sistema" vertex="1">
+          <mxGeometry height="190" width="1680" x="10" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="lane2" parent="1" style="rounded=0;fillColor=none;strokeColor=#999999;align=left;verticalAlign=top;spacingLeft=8;fontStyle=1;fontSize=13;" value="Empleado" vertex="1">
+          <mxGeometry height="230" width="1680" x="10" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="ini2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Inicio: registro pendiente" vertex="1">
+          <mxGeometry height="60" width="110" x="40" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="t_lista" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Lista los registros pendientes" vertex="1">
+          <mxGeometry height="70" width="160" x="200" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="g_aprueba" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="¿Aprueba el registro?" vertex="1">
+          <mxGeometry height="80" width="110" x="423" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="t_motivo" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Escribe motivo (máx. 500)" vertex="1">
+          <mxGeometry height="60" width="170" x="595" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="t_ok" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" value="Guarda aprobado, responsable y fecha" vertex="1">
+          <mxGeometry height="70" width="190" x="380" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="fin_ok" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=4;" value="Fin: aprobado (inmutable)" vertex="1">
+          <mxGeometry height="60" width="120" x="620" y="305" as="geometry" />
+        </mxCell>
+        <mxCell id="g_motivo" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#d5e8d4;strokeColor=#82b366;" value="¿Motivo válido?" vertex="1">
+          <mxGeometry height="80" width="110" x="760" y="295" as="geometry" />
+        </mxCell>
+        <mxCell id="t_rech" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" value="Guarda rechazado y motivo" vertex="1">
+          <mxGeometry height="70" width="180" x="1010" y="295" as="geometry" />
+        </mxCell>
+        <mxCell id="t_reenvia" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" value="Reenvia: vuelve a pendiente" vertex="1">
+          <mxGeometry height="70" width="200" x="820" y="408" as="geometry" />
+        </mxCell>
+        <mxCell id="t_consulta" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" value="Consulta estado y motivo de su registro" vertex="1">
+          <mxGeometry height="60" width="200" x="1000" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="g_activo" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;" value="¿Proyecto activo?" vertex="1">
+          <mxGeometry height="70" width="110" x="1290" y="515" as="geometry" />
+        </mxCell>
+        <mxCell id="t_corrige" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" value="Corrige el registro" vertex="1">
+          <mxGeometry height="60" width="160" x="1510" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" edge="1" parent="1" source="ini2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=11;" target="t_lista" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="t_lista" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=11;" target="g_aprueba" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="g_aprueba" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=11;" target="t_ok" value="si">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="t_ok" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=11;" target="fin_ok" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="g_aprueba" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=11;" target="t_motivo" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="t_motivo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=11;" target="g_motivo" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="g_motivo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=11;" target="t_rech" value="si">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="g_motivo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=11;" target="t_motivo" value="No: pide motivo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="t_rech" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=11;" target="t_consulta" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="t_consulta" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=11;" target="g_activo" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="g_activo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=11;" target="t_corrige" value="si">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="g_activo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=11;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="ZXw77q1ydP-B2uD62MEL-36" value="No">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1390" y="609.9999999999998" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="t_corrige" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=11;entryX=1;entryY=0.5;entryDx=0;entryDy=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" target="t_reenvia" value="">
+          <mxGeometry relative="1" x="0.0615" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="t_reenvia" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=11;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" target="t_lista" value="Vuelve a revisión">
+          <mxGeometry relative="1" x="-0.1412" as="geometry" />
+        </mxCell>
+        <mxCell id="ZXw77q1ydP-B2uD62MEL-36" parent="1" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#ff0000;fontColor=light-dark(#000000,#000000);" value="&lt;span style=&quot;white-space: normal; background-color: light-dark(rgb(255, 255, 255), rgb(255, 255, 255));&quot;&gt;&lt;font style=&quot;font-size: 13px;&quot;&gt;&lt;b&gt;Fin: cerrado sin corrección&lt;/b&gt;&lt;/font&gt;&lt;/span&gt;" vertex="1">
+          <mxGeometry height="40" width="60" x="1340" y="640" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

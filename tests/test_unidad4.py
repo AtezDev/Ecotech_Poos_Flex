@@ -273,3 +273,44 @@ class TestScriptsSQL(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class TestFlujoP1(BaseU4):
+    """Flujo P1 (BPMN_P1): proyecto, asignación y datos antes de guardar; mensaje si falla."""
+
+    def test_validar_acceso_rechaza_proyecto_inexistente(self):
+        with self.assertRaisesRegex(ValueError, 'El proyecto no existe'):
+            H.validar_acceso_proyecto(self.ana_sesion, self.ana.id, 9999)
+
+    def test_validar_acceso_rechaza_proyecto_cerrado(self):
+        self.proyecto = ProyectoDAO.buscar_por_id(self.proyecto.id)
+        self.proyecto.cerrar(HOY)
+        ProyectoDAO.actualizar(self.proyecto)
+        with self.assertRaisesRegex(ValueError, 'El proyecto está cerrado'):
+            H.validar_acceso_proyecto(self.ana_sesion, self.ana.id, self.proyecto.id)
+
+    def test_validar_acceso_rechaza_empleado_no_asignado(self):
+        otro = ProyectoDAO.insertar(Proyecto('Otro', 'Sin asignar', FECHA))
+        with self.assertRaisesRegex(ValueError, 'no está asignado'):
+            H.validar_acceso_proyecto(self.ana_sesion, self.ana.id, otro.id)
+
+    def test_validar_acceso_ok_devuelve_empleado_y_proyecto(self):
+        empleado, proyecto = H.validar_acceso_proyecto(self.ana_sesion, self.ana.id, self.proyecto.id)
+        self.assertEqual(empleado.id, self.ana.id)
+        self.assertEqual(proyecto.id, self.proyecto.id)
+
+    def test_fallo_de_guardado_muestra_mensaje_sin_detalles(self):
+        original = RegistroTiempoDAO.insertar
+
+        def falla(_registro):
+            raise sqlite3.OperationalError('disk I/O error detalle interno')
+
+        RegistroTiempoDAO.insertar = staticmethod(falla)
+        try:
+            with self.assertRaises(RuntimeError) as contexto:
+                self.registrar()
+        finally:
+            RegistroTiempoDAO.insertar = original
+        self.assertEqual(str(contexto.exception), H.MSG_NO_GUARDADO)
+        self.assertNotIn('interno', str(contexto.exception))
+        self.assertEqual(RegistroTiempoDAO.listar_por_empleado(self.ana.id), [])

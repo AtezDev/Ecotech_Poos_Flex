@@ -1,22 +1,77 @@
-<mxfile host="app.diagrams.net"><diagram name="P3 · Cierre de proyecto y resumen de horas (nuevo)" id="bpmn"><mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" math="0" shadow="0"><root><mxCell id="0"/><mxCell id="1" parent="0"/>
-<mxCell id="21" value="P3 · Cierre de proyecto y resumen de horas (nuevo)" style="text;html=1;fontSize=18;fontStyle=1;align=left;" vertex="1" parent="1"><mxGeometry x="0" y="-10" width="1410" height="30" as="geometry"/></mxCell>
-<mxCell id="2" value="Administrador" style="swimlane;horizontal=0;startSize=130;fillColor=#F7F8FA;strokeColor=#D5DAE1;html=1;fontStyle=1;fontSize=13;" vertex="1" parent="1"><mxGeometry x="0" y="40" width="1410" height="150" as="geometry"/></mxCell>
-<mxCell id="3" value="Sistema" style="swimlane;horizontal=0;startSize=130;fillColor=#F7F8FA;strokeColor=#D5DAE1;html=1;fontStyle=1;fontSize=13;" vertex="1" parent="1"><mxGeometry x="0" y="190" width="1410" height="150" as="geometry"/></mxCell>
-<mxCell id="4" value="Inicio: solicita cierre" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E7F6EC;strokeColor=#8BCB9F;fontSize=12;" vertex="1" parent="2"><mxGeometry x="160" y="58" width="34" height="34" as="geometry"/></mxCell>
-<mxCell id="5" value="Solicita cerrar el proyecto" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontSize=12;" vertex="1" parent="2"><mxGeometry x="330" y="45" width="150" height="60" as="geometry"/></mxCell>
-<mxCell id="6" value="¿Hay registros pendientes?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF6E0;strokeColor=#E8C36A;fontSize=12;" vertex="1" parent="3"><mxGeometry x="500" y="33" width="150" height="84" as="geometry"/></mxCell>
-<mxCell id="7" value="Rechaza el cierre; proyecto sigue activo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontSize=12;" vertex="1" parent="3"><mxGeometry x="670" y="45" width="150" height="60" as="geometry"/></mxCell>
-<mxCell id="8" value="Fin: cierre rechazado" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FDECEC;strokeColor=#C62828;strokeWidth=3;fontSize=12;" vertex="1" parent="3"><mxGeometry x="840" y="58" width="34" height="34" as="geometry"/></mxCell>
-<mxCell id="9" value="Cierra proyecto y registra fecha" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontSize=12;" vertex="1" parent="3"><mxGeometry x="670" y="45" width="150" height="60" as="geometry"/></mxCell>
-<mxCell id="10" value="Bloquea altas, cambios y revisiones" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontSize=12;" vertex="1" parent="3"><mxGeometry x="840" y="45" width="150" height="60" as="geometry"/></mxCell>
-<mxCell id="11" value="Consulta resumen: aprobadas por empleado y total" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontSize=12;" vertex="1" parent="2"><mxGeometry x="1010" y="45" width="150" height="60" as="geometry"/></mxCell>
-<mxCell id="12" value="Fin: proyecto cerrado" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FDECEC;strokeColor=#C62828;strokeWidth=3;fontSize=12;" vertex="1" parent="2"><mxGeometry x="1180" y="58" width="34" height="34" as="geometry"/></mxCell>
-<mxCell id="13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;endArrow=block;endFill=1;strokeColor=#8A94A6;fontColor=#5A626E;" edge="1" parent="1" source="4" target="5"><mxGeometry relative="1" as="geometry"/></mxCell>
-<mxCell id="14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;endArrow=block;endFill=1;strokeColor=#8A94A6;fontColor=#5A626E;" edge="1" parent="1" source="5" target="6"><mxGeometry relative="1" as="geometry"/></mxCell>
-<mxCell id="15" value="Sí" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;endArrow=block;endFill=1;strokeColor=#8A94A6;fontColor=#5A626E;" edge="1" parent="1" source="6" target="7"><mxGeometry relative="1" as="geometry"/></mxCell>
-<mxCell id="16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;endArrow=block;endFill=1;strokeColor=#8A94A6;fontColor=#5A626E;" edge="1" parent="1" source="7" target="8"><mxGeometry relative="1" as="geometry"/></mxCell>
-<mxCell id="17" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;endArrow=block;endFill=1;strokeColor=#8A94A6;fontColor=#5A626E;" edge="1" parent="1" source="6" target="9"><mxGeometry relative="1" as="geometry"/></mxCell>
-<mxCell id="18" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;endArrow=block;endFill=1;strokeColor=#8A94A6;fontColor=#5A626E;" edge="1" parent="1" source="9" target="10"><mxGeometry relative="1" as="geometry"/></mxCell>
-<mxCell id="19" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;endArrow=block;endFill=1;strokeColor=#8A94A6;fontColor=#5A626E;" edge="1" parent="1" source="10" target="11"><mxGeometry relative="1" as="geometry"/></mxCell>
-<mxCell id="20" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;endArrow=block;endFill=1;strokeColor=#8A94A6;fontColor=#5A626E;" edge="1" parent="1" source="11" target="12"><mxGeometry relative="1" as="geometry"/></mxCell>
-</root></mxGraphModel></diagram></mxfile>
+<mxfile host="app.diagrams.net">
+  <diagram name="Página-1" id="YEObAohazk5dnuW7N0-r">
+    <mxGraphModel dx="2203" dy="1270" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=left;fontStyle=1;fontSize=15;" value="P3 · Cierre y resumen (nuevo)" vertex="1">
+          <mxGeometry height="30" width="1100" x="10" y="5" as="geometry" />
+        </mxCell>
+        <mxCell id="lane0" parent="1" style="rounded=0;fillColor=none;strokeColor=#999999;align=left;verticalAlign=top;spacingLeft=8;fontStyle=1;fontSize=13;" value="Administrador" vertex="1">
+          <mxGeometry height="230" width="1540" x="10" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="lane1" parent="1" style="rounded=0;fillColor=none;strokeColor=#999999;align=left;verticalAlign=top;spacingLeft=8;fontStyle=1;fontSize=13;" value="Sistema" vertex="1">
+          <mxGeometry height="300" width="1540" x="10" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="ini3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Inicio: solicita cierre" vertex="1">
+          <mxGeometry height="60" width="110" x="40" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="t_solicita" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Solicita cerrar el proyecto" vertex="1">
+          <mxGeometry height="70" width="170" x="200" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="g_pend" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#d5e8d4;strokeColor=#82b366;" value="¿Hay registros pendientes?" vertex="1">
+          <mxGeometry height="80" width="130" x="420" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="t_rechaza" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" value="Rechaza el cierre; el proyecto sigue activo" vertex="1">
+          <mxGeometry height="70" width="200" x="590" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="t_cierra" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" value="Cierra el proyecto y registra la fecha" vertex="1">
+          <mxGeometry height="70" width="190" x="860" y="325" as="geometry" />
+        </mxCell>
+        <mxCell id="t_bloquea" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" value="Bloquea altas, cambios y revisiones" vertex="1">
+          <mxGeometry height="70" width="200" x="1080" y="325" as="geometry" />
+        </mxCell>
+        <mxCell id="t_resumen" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Consulta resumen: aprobadas por empleado y total" vertex="1">
+          <mxGeometry height="70" width="240" x="1080" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" edge="1" parent="1" source="ini3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=11;" target="t_solicita" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="t_solicita" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=11;" target="g_pend" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="g_pend" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=11;" target="t_rechaza" value="Sí">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="t_rechaza" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=11;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="690" y="520" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="g_pend" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=11;exitX=1;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" target="t_cierra" value="No">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="559.9999999999995" y="335" as="sourcePoint" />
+            <mxPoint x="870" y="325" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="t_cierra" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=11;" target="t_bloquea" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="t_bloquea" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=11;" target="t_resumen" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="t_resumen" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=11;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1445" y="330" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ZXw77q1ydP-B2uD62MEL-34" parent="1" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#ff0000;fontColor=light-dark(#000000,#000000);" value="&lt;span style=&quot;white-space: normal; background-color: light-dark(rgb(255, 255, 255), rgb(255, 255, 255));&quot;&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;&lt;b&gt;Fin: proyecto cerrado&lt;/b&gt;&lt;/font&gt;&lt;/span&gt;" vertex="1">
+          <mxGeometry height="50" width="50" x="1420" y="345" as="geometry" />
+        </mxCell>
+        <mxCell id="ZXw77q1ydP-B2uD62MEL-35" parent="1" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#ff0000;fontColor=light-dark(#000000,#000000);fillStyle=solid;strokeWidth=1;" value="&lt;span style=&quot;font-size: 11px; white-space: normal; background-color: light-dark(rgb(255, 255, 255), rgb(255, 255, 255));&quot;&gt;&lt;b style=&quot;line-height: 100%;&quot;&gt;Fin: cierre rechazado&lt;/b&gt;&lt;/span&gt;" vertex="1">
+          <mxGeometry height="50" width="50" x="665" y="520" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

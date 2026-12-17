@@ -21,14 +21,20 @@ def _mostrar_error(error):
 
 
 def registrar_mis_horas(usuario):
+    # Flujo P1: primero el proyecto (existe, activo y asignado), después los datos.
     id_proyecto = solicitar_id_de("proyecto")
+    try:
+        servicio.validar_acceso_proyecto(usuario, usuario.empleado_id, id_proyecto)
+    except (ValueError, PermissionError) as error:
+        _mostrar_error(error)
+        return
     fecha = solicitar("Fecha (AAAA-MM-DD)", solicitar_fecha)
     horas = solicitar("Horas", validar_horas)
     tarea = solicitar("Tarea", validar_texto_obligatorio)
     try:
         registro = servicio.registrar_horas(usuario, usuario.empleado_id, id_proyecto,
                                             fecha, horas, tarea)
-    except (ValueError, PermissionError) as error:
+    except (ValueError, PermissionError, RuntimeError) as error:
         _mostrar_error(error)
     else:
         print(f"Registro enviado para revisión. ID: {registro.id} (estado: pendiente)")

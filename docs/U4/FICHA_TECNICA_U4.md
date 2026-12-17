@@ -73,7 +73,7 @@ Commit de inicio y final: ver encabezado. Enlaces: repositorio y Jira.
 
 Tabla completa en `docs/U4/PRUEBAS_U4.md`: caso, entrada, esperado, observado, corrección, motor y versión.
 
-- Suite: 236 pruebas OK en SQLite 3.53.1 (Python 3.13.18).
+- Suite: 253 pruebas OK en SQLite 3.53.1 (Python 3.13.18).
 - Humo: 10/10 y 3/3 en SQLite y MariaDB 10.11, con verificación en un proceso nuevo.
 
 **Mejoras pendientes (no incluidas):** interfaz gráfica; historial completo de versiones (opcional en la guía).
@@ -99,4 +99,6 @@ Modalidad: revisión propia, declarada en esta ficha.
 
 ## 8. Uso de IA
 
-El uso de IA y las decisiones del estudiante están documentados en `docs/USO_DE_IA_Y_DECISIONES.md`.
+En la Unidad 4 se trabajó con Claude. La declaración detallada (quién escribió qué según el historial de Git, qué decidió y revisó el estudiante, y qué se corrigió) está en la sección 13 de `docs/U4/ENTREGABLE_U4/INFORME_TECNICO_U4.md`. El uso de IA de las unidades 1 a 3 está en `docs/USO_DE_IA_Y_DECISIONES.md`.
+
+**Informe técnico completo:** `docs/U4/ENTREGABLE_U4/INFORME_TECNICO_U4.pdf`.
