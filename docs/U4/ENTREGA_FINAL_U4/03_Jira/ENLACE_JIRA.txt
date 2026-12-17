@@ -1,0 +1,2 @@
+Tablero Jira (proyecto EC, Ecotech U4):
+https://atez-dev-ejemplo-01.atlassian.net/jira/software/projects/EC/boards/34/backlog
