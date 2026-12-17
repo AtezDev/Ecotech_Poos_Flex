@@ -1,0 +1,13 @@
+[OK] C9 sin asignación: obtenido='El empleado no está asignado al proyecto.' esperado='El empleado no está asignado al proyecto.'
+[OK] Estado inicial: obtenido='pendiente' esperado='pendiente'
+[OK] C1 no propietario: obtenido='Solo puedes operar sobre tus propios registros.' esperado='Solo puedes operar sobre tus propios registros.'
+[OK] C2 rechazo con motivo: obtenido='rechazado' esperado='rechazado'
+[OK] C2 corrección vuelve a pendiente: obtenido=('pendiente', 3.0) esperado=('pendiente', 3.0)
+[OK] C3 aprobado inmutable: obtenido='Los registros aprobados no se pueden editar.' esperado='Los registros aprobados no se pueden editar.'
+[OK] C4 cierre con pendiente: obtenido='No se puede cerrar: hay 1 registro(s) pendiente(s).' esperado='No se puede cerrar: hay 1 registro(s) pendiente(s).'
+[OK] C5 resumen aprobados: obtenido=([(2, 'Ana Torres', 3.0), (3, 'Luis Soto', 4.0)], 7.0) esperado=([(2, 'Ana Torres', 3.0), (3, 'Luis Soto', 4.0)], 7.0)
+[OK] C6 bloqueo tras cierre: obtenido='El proyecto está cerrado: no admite cambios en sus registros.' esperado='El proyecto está cerrado: no admite cambios en sus registros.'
+[OK] C7 corrección tras cierre: obtenido='El proyecto está cerrado: no admite cambios en sus registros.' esperado='El proyecto está cerrado: no admite cambios en sus registros.'
+Motor: sqlite
+Preparación terminada.
+Total: 10 verificaciones, fallas: 0

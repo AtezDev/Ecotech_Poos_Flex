@@ -1,0 +1,4 @@
+PyMySQL
+python-dotenv
+bcrypt
+requests
