@@ -663,6 +663,31 @@ La Unidad 4 transforma el registro de horas en un proceso controlado: las horas 
 
 El trabajo se apoya en requerimientos trazables, modelos BPMN y UML, una arquitectura por capas, persistencia compatible con dos motores y controles de seguridad aplicados en los servicios. Las pruebas, los escenarios y la prueba de humo con reinicio permiten demostrar casos positivos, negativos y de persistencia. La defensa explica qué hace la aplicación, por qué cada regla vive en su componente y cómo se comprobó.
 
+# Cobertura de la pauta y la rúbrica
+
+La Evaluación Formativa N.º 3 define ocho criterios (50 puntos grupales y 50 individuales, referenciales). La tabla indica dónde está la evidencia de cada uno; el nivel lo determina el docente.
+
+| N.º | Criterio | Dónde está la evidencia |
+|---|---|---|
+| 1 | Análisis y requerimientos (10) | Secciones 1 a 4: tres procesos (P1 existente, P2 y P3 nuevos), 15 RF y 10 RNF con prioridad y aceptación |
+| 2 | Modelos de la solución (15) | Secciones 6 a 8 y carpeta `02_Diagramas`: tres BPMN, casos de uso, UML de clases y modelo físico de BD con scripts para SQLite y MySQL |
+| 3 | Implementación y persistencia (15) | Secciones 8, 9 y 11: capas dominio, persistencia y presentación; pruebas en SQLite y MariaDB con reinicio |
+| 4 | Seguridad aplicada (5) | Sección 10: hash bcrypt, SQL parametrizado, permisos por rol y propietario, secretos en `.env` |
+| 5 | Planificación y colaboración (5) | Secciones 12 y 13: Jira (épica, historias, RF/RNF, sprint), commits y Pull Request. El trabajo fue individual, por lo que no hay revisión de un compañero (ver sección 17) |
+| 6 | Explicación de requerimientos y modelos (15) | Sección 5 (matriz requerimiento → modelo → código → dato) y `DEFENSA_U4.md` |
+| 7 | Comprensión del código y sus resultados (30) | Secciones 9 y 11, escenarios (Anexo B) y guion de demostración (sección 18) |
+| 8 | Revisión crítica de una sugerencia (5) | Sección 15: clave foránea compuesta propuesta por la IA, modificada y comprobada con prueba |
+
+## Preguntas de comprobación de la clase
+
+| Pregunta | Respuesta en EcoTech | Prueba |
+|---|---|---|
+| ¿Un empleado puede corregir horas de otra persona o aprobar las propias? | No. El servicio exige propietario o administrador y solo el administrador revisa | `test_unidad4.py` (acceso y propietario) |
+| ¿Qué pasa al rechazar sin motivo o corregir un registro aprobado? | El rechazo sin motivo falla; el aprobado no se modifica por el empleado | Escenarios HU02 y HU03 |
+| ¿Se puede cerrar un proyecto con pendientes? | No: «No se puede cerrar: hay N registro(s) pendiente(s).» | Escenario HU05 |
+| ¿El resumen excluye rechazados y pendientes? | Sí, suma solo `aprobado`; sin aprobadas el total es 0 | Escenario HU06 |
+| ¿El cierre bloquea cambios y se conserva al reiniciar? | Sí, y consultas siguen disponibles | Prueba de humo con reinicio |
+
 # Tres principios aplicados a cada capa
 
 | Capa | Encapsulamiento | Seguridad | Trazabilidad |
