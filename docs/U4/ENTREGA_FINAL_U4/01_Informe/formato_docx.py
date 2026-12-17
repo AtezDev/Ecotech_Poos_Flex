@@ -8,9 +8,9 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
-AZUL = RGBColor(0x1F, 0x38, 0x64)
-AZUL_HEX = '1F3864'
-CLARO_HEX = 'DCE6F1'
+AZUL = RGBColor(0xD2, 0x0B, 0x23)
+AZUL_HEX = 'D20B23'
+CLARO_HEX = 'F4F4F4'
 ANCHO_TOTAL = 9638  # A4 con márgenes de 2 cm, en dxa
 
 
@@ -218,11 +218,11 @@ def main(ruta):
         estilos[nombre].paragraph_format.space_before = Pt(14 if nombre == 'Heading 1' else 10)
         estilos[nombre].paragraph_format.space_after = Pt(6)
         estilos[nombre].paragraph_format.keep_with_next = True
-    fuente(estilos['Title'], 'Arial', 30, AZUL, True)
-    estilos['Title'].paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    estilos['Title'].paragraph_format.space_before = Pt(60)
-    fuente(estilos['Subtitle'], 'Arial', 15, RGBColor(0x2F, 0x55, 0x97), False)
-    estilos['Subtitle'].paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    fuente(estilos['Title'], 'Arial', 26, AZUL, False)
+    estilos['Title'].paragraph_format.alignment = WD_ALIGN_PARAGRAPH.LEFT
+    estilos['Title'].paragraph_format.space_before = Pt(10)
+    fuente(estilos['Subtitle'], 'Arial', 15, RGBColor(0x4F, 0x81, 0xBD), False)
+    estilos['Subtitle'].paragraph_format.alignment = WD_ALIGN_PARAGRAPH.LEFT
     estilos['Subtitle'].paragraph_format.space_after = Pt(24)
     for nombre in ('Source Code', 'SourceCode'):
         if nombre in estilos:
@@ -241,6 +241,13 @@ def main(ruta):
     for i, t in enumerate(tablas):
         formatear_tabla(t, es_datos=(i == 0))
 
+    # logo INACAP al inicio de la portada
+    import os
+    logo = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'img', 'inacap_logo.png')
+    if os.path.exists(logo):
+        primero = doc.paragraphs[0]
+        nuevo = primero.insert_paragraph_before()
+        nuevo.add_run().add_picture(logo, width=Cm(4.2))
     # portada: la primera tabla son los datos; después va el índice
     primera = tablas[0]._tbl
     insertar_indice(doc, primera)

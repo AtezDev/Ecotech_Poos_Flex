@@ -758,3 +758,41 @@ La Evaluación Formativa N.º 3 define ocho criterios (50 puntos grupales y 50 i
 | `07_Codigo_fuente` | Código (`src`), pruebas (`tests`), README y archivos de configuración |
 
 Repositorio completo: https://github.com/AtezDev/Ecotech_Poos_Flex (rama `u4-evolucion`).
+
+# Anexo H · Requerimientos de la Unidad 4 (documento de trabajo) {.unnumbered}
+
+{{ANEXO:docs/U4/REQUERIMIENTOS_U4.md}}
+
+# Anexo I · Contenido del sprint en Jira {.unnumbered}
+
+{{ANEXO:docs/U4/JIRA_CONTENIDO_SPRINT_U4.md}}
+
+# Anexo J · Backlog y bitácora (documento de trabajo) {.unnumbered}
+
+{{ANEXO:docs/U4/BACKLOG_Y_BITACORA_U4.md}}
+
+# Anexo K · Ficha técnica de la Unidad 4 {.unnumbered}
+
+{{ANEXO:docs/U4/FICHA_TECNICA_U4.md}}
+
+# Anexo L · Uso de IA y decisiones del proyecto (historial completo) {.unnumbered}
+
+{{ANEXO:docs/USO_DE_IA_Y_DECISIONES.md}}
+
+# Anexo M · Idempotencia y duplicados {.unnumbered}
+
+{{ANEXO:docs/IDEMPOTENCIA_Y_DUPLICADOS.md}}
+
+# Anexo N · Guía de estudio: reportes y semillas {.unnumbered}
+
+{{ANEXO:docs/GUIA_ESTUDIO_REPORTES_Y_SEMILLAS_ATEZ.md}}
+
+# Anexo O · Estado de clases y guía clase por clase {.unnumbered}
+
+{{ANEXO:docs/ESTADO_DE_CLASES.md}}
+
+{{ANEXO:docs/GUIA_CLASE_POR_CLASE.md}}
+
+# Anexo P · Defensa individual (preparación) {.unnumbered}
+
+{{ANEXO:docs/U4/DEFENSA_U4.md}}
