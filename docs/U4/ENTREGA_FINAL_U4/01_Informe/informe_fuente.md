@@ -18,6 +18,9 @@ toc-title: "Índice"
 | **Tablero Jira** | {{JIRA_URL}} |
 | **Commit de referencia** | {{HEAD_HASH}} |
 | **Fecha de entrega** | jueves 17 de diciembre de 2026 |
+| **Alcance** | 15 RF, 10 RNF, 6 historias, 3 procesos BPMN, 18 escenarios, persistencia SQLite y MariaDB |
+
+*Estudiante: Luckas André Araya Mancilla · Carrera: Analista Programador · Sede: INACAP La Serena.*
 
 # Resumen ejecutivo {.unnumbered}
 
@@ -659,6 +662,23 @@ En el menú de acceso, la opción de semillas crea departamentos y empleados fic
 La Unidad 4 transforma el registro de horas en un proceso controlado: las horas se registran, se revisan, pueden rechazarse con motivo y corregirse por su propietario, y solo las aprobadas cuentan en el resumen. El cierre de proyectos impide modificaciones posteriores y mantiene disponibles las consultas.
 
 El trabajo se apoya en requerimientos trazables, modelos BPMN y UML, una arquitectura por capas, persistencia compatible con dos motores y controles de seguridad aplicados en los servicios. Las pruebas, los escenarios y la prueba de humo con reinicio permiten demostrar casos positivos, negativos y de persistencia. La defensa explica qué hace la aplicación, por qué cada regla vive en su componente y cómo se comprobó.
+
+# Tres principios aplicados a cada capa
+
+| Capa | Encapsulamiento | Seguridad | Trazabilidad |
+|---|---|---|---|
+| Dominio | Cada registro valida y cambia su propio estado (`marcar_aprobado`, `marcar_rechazado`, `corregir_y_reenviar`) | Valida horas, tarea y motivo (1–500) | RF01–RF09 |
+| Servicios | Reglas de permisos, propiedad y cierre en un solo lugar | Exigen sesión y rol antes de actuar | RF04–RF15, RNF03 |
+| Persistencia | DAO con consultas parametrizadas, sin SQL en otras capas | `?` / `%s`, sin concatenar datos | RNF04, RNF05 |
+| Presentación | Menús que solo piden datos y muestran mensajes | No decide permisos | RNF02 |
+
+# Referencias {.unnumbered}
+
+1. Material del docente de la asignatura TI3021 (carpeta `docs/material_profesor` del repositorio).
+2. Enunciado de la Evaluación Formativa N.º 3, Unidad 4.
+3. Repositorio: https://github.com/AtezDev/Ecotech_Poos_Flex
+4. Tablero Jira: {{JIRA_URL}}
+5. Documentación oficial de Python (`sqlite3`, `unittest`) y de bcrypt.
 
 # Anexo A · Glosario {.unnumbered}
 
